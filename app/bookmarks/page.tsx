@@ -1,6 +1,9 @@
 import { BookmarkedList } from "@/components/bookmarked-list";
+import { requireAuthenticatedUser } from "@/lib/auth";
 
-export default function BookmarksPage() {
+export default async function BookmarksPage() {
+  await requireAuthenticatedUser();
+
   return (
     <div className="space-y-6">
       <div>

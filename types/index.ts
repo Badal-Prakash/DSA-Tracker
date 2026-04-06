@@ -11,11 +11,18 @@ export type Problem = {
 
 export type Progress = {
   _id: string;
+  userId?: string;
   problemId: string;
   solved: boolean;
   bookmarked: boolean;
   notes: string;
   updatedAt: string;
+};
+
+export type AuthUser = {
+  id: string;
+  name: string;
+  email: string;
 };
 
 export type ProgressStatus = "not_started" | "attempted" | "solved";

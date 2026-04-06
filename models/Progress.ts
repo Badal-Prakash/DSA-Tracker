@@ -1,6 +1,7 @@
 import { Schema, Types, model, models } from "mongoose";
 
 export type ProgressDocument = {
+  userId: Types.ObjectId;
   problemId: Types.ObjectId;
   solved: boolean;
   bookmarked: boolean;
@@ -10,6 +11,11 @@ export type ProgressDocument = {
 
 const progressSchema = new Schema<ProgressDocument>(
   {
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
     problemId: {
       type: Schema.Types.ObjectId,
       ref: "Problem",
@@ -33,7 +39,7 @@ const progressSchema = new Schema<ProgressDocument>(
   },
 );
 
-progressSchema.index({ problemId: 1 }, { unique: true });
+progressSchema.index({ userId: 1, problemId: 1 }, { unique: true });
 
 export const Progress =
   models.Progress || model<ProgressDocument>("Progress", progressSchema);

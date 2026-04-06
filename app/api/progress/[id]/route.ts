@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAuthenticatedUserFromRequest } from "@/lib/auth";
 import connectDatabase from "@/lib/db";
+import { ensureProgressIndexes } from "@/lib/progress";
 import { Progress } from "@/models/Progress";
 
 export async function GET(
@@ -7,11 +9,18 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const user = await getAuthenticatedUserFromRequest(request);
+
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDatabase();
+    await ensureProgressIndexes();
 
     const { id } = await params;
 
-    const progress = await Progress.findOne({ problemId: id });
+    const progress = await Progress.findOne({ userId: user.id, problemId: id });
 
     if (!progress) {
       return NextResponse.json(null, { status: 404 });
@@ -32,7 +41,14 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const user = await getAuthenticatedUserFromRequest(request);
+
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDatabase();
+    await ensureProgressIndexes();
 
     const { id } = await params;
 
@@ -45,8 +61,8 @@ export async function PATCH(
     if (notes !== undefined) updateData.notes = notes;
 
     const progress = await Progress.findOneAndUpdate(
-      { problemId: id },
-      updateData,
+      { userId: user.id, problemId: id },
+      { ...updateData, userId: user.id, problemId: id },
       { new: true, upsert: true },
     );
 

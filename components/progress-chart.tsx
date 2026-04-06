@@ -1,17 +1,73 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useAuthUser } from "@/hooks/use-auth-user";
+import { QueryError } from "@/components/query-error";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { fetchJson } from "@/lib/client-fetch";
+import { getStatsQueryKey } from "@/lib/query-keys";
+import { Stats } from "@/types";
 
 export function ProgressChart() {
-  const { data: stats } = useQuery({
-    queryKey: ["stats"],
-    queryFn: async () => {
-      const response = await fetch("/api/stats");
-      if (!response.ok) throw new Error("Failed to fetch stats");
-      return response.json();
-    },
+  const {
+    data: user,
+    isLoading: authLoading,
+    isError: authError,
+    error: authErrorMessage,
+  } = useAuthUser();
+  const { data: stats, isLoading, isError, error } = useQuery<Stats>({
+    queryKey: getStatsQueryKey(user?.id),
+    queryFn: () => fetchJson<Stats>("/api/stats", "Failed to fetch stats"),
+    enabled: Boolean(user?.id),
   });
+
+  if (authLoading || isLoading) {
+    return (
+      <Card className="rounded-2xl">
+        <CardHeader>
+          <CardTitle>Progress Overview</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+            <div className="h-3 w-full animate-pulse rounded-full bg-muted" />
+            <div className="grid grid-cols-3 gap-4">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className="space-y-2 text-center">
+                  <div className="mx-auto h-8 w-10 animate-pulse rounded bg-muted" />
+                  <div className="mx-auto h-3 w-14 animate-pulse rounded bg-muted" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (authError) {
+    return (
+      <QueryError
+        message={
+          authErrorMessage instanceof Error
+            ? authErrorMessage.message
+            : "Failed to verify your session."
+        }
+      />
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  if (isError) {
+    return (
+      <QueryError
+        message={error instanceof Error ? error.message : "Failed to load progress overview."}
+      />
+    );
+  }
 
   const progress = stats?.progressPercentage || 0;
 

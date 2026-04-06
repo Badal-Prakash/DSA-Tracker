@@ -2,26 +2,58 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle, Target, Flame, Bookmark } from "lucide-react";
+import { useAuthUser } from "@/hooks/use-auth-user";
+import { QueryError } from "@/components/query-error";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { fetchJson } from "@/lib/client-fetch";
+import { getStatsQueryKey } from "@/lib/query-keys";
+import { Stats } from "@/types";
 
 export function StatsCards() {
-  const { data: stats, isLoading } = useQuery({
-    queryKey: ["stats"],
-    queryFn: async () => {
-      const response = await fetch("/api/stats");
-      if (!response.ok) throw new Error("Failed to fetch stats");
-      return response.json();
-    },
+  const {
+    data: user,
+    isLoading: authLoading,
+    isError: authError,
+    error: authErrorMessage,
+  } = useAuthUser();
+  const { data: stats, isLoading, isError, error } = useQuery<Stats>({
+    queryKey: getStatsQueryKey(user?.id),
+    queryFn: () => fetchJson<Stats>("/api/stats", "Failed to fetch stats"),
+    enabled: Boolean(user?.id),
   });
 
-  if (isLoading) {
+  if (authLoading || isLoading) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton key={i} className="h-32 rounded-2xl" />
         ))}
       </div>
+    );
+  }
+
+  if (authError) {
+    return (
+      <QueryError
+        message={
+          authErrorMessage instanceof Error
+            ? authErrorMessage.message
+            : "Failed to verify your session."
+        }
+      />
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  if (isError) {
+    return (
+      <QueryError
+        message={error instanceof Error ? error.message : "Failed to load stats."}
+      />
     );
   }
 

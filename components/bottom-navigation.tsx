@@ -3,13 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { BarChart3, FileText, Code, Home, Bookmark } from "lucide-react";
+import {
+  BarChart3,
+  FileText,
+  Code,
+  Home,
+  Bookmark,
+  CircleCheckBig,
+} from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: Home },
   { name: "A2Z", href: "/sheet/a2z", icon: FileText },
   { name: "SDE", href: "/sheet/sde", icon: Code },
   { name: "Core", href: "/sheet/core", icon: BarChart3 },
+  { name: "Solved", href: "/solved", icon: CircleCheckBig },
   { name: "Saved", href: "/bookmarks", icon: Bookmark },
 ];
 

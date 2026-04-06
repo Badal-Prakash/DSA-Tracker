@@ -1,18 +1,29 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { getAuthenticatedUserFromRequest } from "@/lib/auth";
 import connectDatabase from "@/lib/db";
+import { ensureProgressIndexes } from "@/lib/progress";
 import { Problem } from "@/models/Problem";
 import { Progress } from "@/models/Progress";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
+    const user = await getAuthenticatedUserFromRequest(request);
+
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDatabase();
+    await ensureProgressIndexes();
 
     const totalProblems = await Problem.countDocuments();
-    const solvedProgress = await Progress.countDocuments({ solved: true });
-    const bookmarkedProgress = await Progress.countDocuments({ bookmarked: true });
+    const solvedProgress = await Progress.countDocuments({ userId: user.id, solved: true });
+    const bookmarkedProgress = await Progress.countDocuments({
+      userId: user.id,
+      bookmarked: true,
+    });
 
-    // Bug 5 fix: calculate streak from real data
-    const solvedEntries = await Progress.find({ solved: true })
+    const solvedEntries = await Progress.find({ userId: user.id, solved: true })
       .select("updatedAt")
       .sort({ updatedAt: -1 });
 

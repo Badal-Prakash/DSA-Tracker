@@ -1,31 +1,44 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useAuthUser } from "@/hooks/use-auth-user";
 import { ProblemCard } from "@/components/problem-card";
+import { QueryError } from "@/components/query-error";
 import { Skeleton } from "@/components/ui/skeleton";
+import { fetchJson } from "@/lib/client-fetch";
+import { getProgressQueryKey } from "@/lib/query-keys";
 import { Bookmark } from "lucide-react";
 import { Problem, Progress } from "@/types";
 
 export function BookmarkedList() {
-  const { data: progressData = [], isLoading: progressLoading } = useQuery<Progress[]>({
-    queryKey: ["progress"],
-    queryFn: async () => {
-      const res = await fetch("/api/progress");
-      if (!res.ok) throw new Error("Failed to fetch progress");
-      return res.json();
-    },
+  const {
+    data: user,
+    isLoading: authLoading,
+    isError: authError,
+    error: authErrorMessage,
+  } = useAuthUser();
+  const {
+    data: progressData = [],
+    isLoading: progressLoading,
+    isError: progressError,
+    error: progressErrorMessage,
+  } = useQuery<Progress[]>({
+    queryKey: getProgressQueryKey(user?.id),
+    queryFn: () => fetchJson<Progress[]>("/api/progress", "Failed to fetch progress"),
+    enabled: Boolean(user?.id),
   });
 
-  const { data: allProblems = [], isLoading: problemsLoading } = useQuery<Problem[]>({
+  const {
+    data: allProblems = [],
+    isLoading: problemsLoading,
+    isError: problemsError,
+    error: problemsErrorMessage,
+  } = useQuery<Problem[]>({
     queryKey: ["problems-all"],
-    queryFn: async () => {
-      const res = await fetch("/api/problems");
-      if (!res.ok) throw new Error("Failed to fetch problems");
-      return res.json();
-    },
+    queryFn: () => fetchJson<Problem[]>("/api/problems", "Failed to fetch problems"),
   });
 
-  const isLoading = progressLoading || problemsLoading;
+  const isLoading = authLoading || progressLoading || problemsLoading;
 
   if (isLoading) {
     return (
@@ -34,6 +47,36 @@ export function BookmarkedList() {
           <Skeleton key={i} className="h-32 rounded-2xl" />
         ))}
       </div>
+    );
+  }
+
+  if (authError) {
+    return (
+      <QueryError
+        message={
+          authErrorMessage instanceof Error
+            ? authErrorMessage.message
+            : "Failed to verify your session."
+        }
+      />
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  if (progressError || problemsError) {
+    return (
+      <QueryError
+        message={
+          progressErrorMessage instanceof Error
+            ? progressErrorMessage.message
+            : problemsErrorMessage instanceof Error
+              ? problemsErrorMessage.message
+              : "Failed to load bookmarks."
+        }
+      />
     );
   }
 

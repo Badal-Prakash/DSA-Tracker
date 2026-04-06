@@ -3,8 +3,11 @@ import { StatsCards } from "@/components/stats-cards";
 import { ProgressChart } from "@/components/progress-chart";
 import { RecentActivity } from "@/components/recent-activity";
 import { Skeleton } from "@/components/ui/skeleton";
+import { requireAuthenticatedUser } from "@/lib/auth";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  await requireAuthenticatedUser();
+
   return (
     <div className="space-y-8">
       <div>

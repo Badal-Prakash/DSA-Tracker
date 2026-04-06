@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ProblemList } from "@/components/problem-list";
 import { Filters } from "@/components/filters";
+import { requireAuthenticatedUser } from "@/lib/auth";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
 
 const validSheets = Object.keys(SHEET_SLUG_MAP);
@@ -10,6 +11,8 @@ interface SheetPageProps {
 }
 
 export default async function SheetPage({ params }: SheetPageProps) {
+  await requireAuthenticatedUser();
+
   const { type } = await params;
 
   if (!validSheets.includes(type)) {
@@ -25,7 +28,7 @@ export default async function SheetPage({ params }: SheetPageProps) {
         </p>
       </div>
 
-      <Filters />
+      <Filters sheet={type as SheetType} />
       <ProblemList sheet={type as SheetType} />
     </div>
   );

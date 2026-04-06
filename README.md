@@ -1,158 +1,113 @@
 # DSA Tracker
 
-A fullstack DSA practice tracker built with Next.js App Router, featuring modern card-based UI, MongoDB integration, and production-ready architecture.
+A Next.js App Router DSA practice tracker with MongoDB, auth, solved/bookmarked progress, notes, filters, and per-user dashboards.
 
 ## Features
 
-- **Modern Card UI**: Clean, premium card-based problem list (no tables)
-- **Real-time Filters**: Instant search and filtering by difficulty, topic, company
-- **Progress Tracking**: Solved/bookmarked status with optimistic updates
-- **Dashboard**: Stats, progress charts, and activity feed
-- **Dark Theme**: Beautiful dark mode with smooth animations
-- **Mobile Responsive**: Cards adapt perfectly to mobile screens
-- **Server Actions**: Next.js API routes with MongoDB/Mongoose
-- **TypeScript**: Full type safety throughout
+- Email/password signup and login with JWT cookie auth
+- Per-user solved, bookmarked, and notes progress
+- Dashboard with stats, progress overview, and recent activity
+- A2Z, SDE, and Core sheets with search, difficulty, topic, and company filters
+- Solved and Bookmarks pages
+- Client-side pagination with cached sheet data
 
 ## Tech Stack
 
-- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS
-- **UI**: shadcn/ui, Radix UI, Lucide Icons
-- **State**: Zustand, TanStack Query
-- **Backend**: Next.js API Routes, MongoDB, Mongoose
-- **Styling**: Tailwind CSS with custom design tokens
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- TanStack Query
+- Zustand
+- MongoDB + Mongoose
 
 ## Project Structure
 
-```
+```text
 app/
-├── api/                    # API routes
-│   ├── problems/          # GET /api/problems
-│   ├── progress/[id]/     # PATCH /api/progress/[id]
-│   └── stats/             # GET /api/stats
-├── dashboard/             # Dashboard page
-├── sheet/[type]/          # Sheet pages (a2z, sde, core)
-└── layout.tsx             # Root layout with AppShell
+  api/
+    auth/
+    problems/
+    progress/
+    stats/
+  bookmarks/
+  dashboard/
+  login/
+  sheet/[type]/
+  signup/
+  solved/
 
 components/
-├── ui/                    # shadcn/ui components
-├── app-shell.tsx          # Sidebar navigation
-├── problem-card.tsx       # Problem card component
-├── problem-list.tsx       # Problem list with filters
-├── stats-cards.tsx        # Dashboard stats
-└── filters.tsx            # Search and filter controls
+  app-shell.tsx
+  auth-form.tsx
+  filters.tsx
+  problem-card.tsx
+  problem-list.tsx
+  solved-list.tsx
+  stats-cards.tsx
+  recent-activity.tsx
+  progress-chart.tsx
+  ui/
+
+hooks/
+  use-auth-user.ts
 
 lib/
-├── db.ts                  # MongoDB connection
-└── utils.ts               # Utility functions
+  auth.ts
+  client-fetch.ts
+  db.ts
+  progress.ts
+  query-keys.ts
 
 models/
-├── Problem.ts             # Problem schema
-└── Progress.ts            # Progress schema
-
-store/
-└── index.ts               # Zustand store
-
-types/
-└── index.ts               # TypeScript types
+  Problem.ts
+  Progress.ts
+  User.ts
 ```
 
-## Local Setup
+## Environment Setup
 
-1. **Clone and install**:
-
-```bash
-git clone <repo>
-cd dsa-tracker
-npm install
-```
-
-2. **Environment setup**:
+Create `.env.local` from the example:
 
 ```bash
 cp .env.local.example .env.local
-# Edit .env.local with your MongoDB URI
 ```
 
-3. **Seed database**:
+Required variables:
+
+- `MONGODB_URI`
+- `MONGODB_DB_NAME`
+- `JWT_SECRET`
+
+Example values are in [.env.local.example](/Users/badal/Downloads/DSA-Tracker-fixed/.env.local.example).
+
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Seed the database:
 
 ```bash
 npm run seed
 ```
 
-4. **Start development**:
+3. Start the dev server:
 
 ```bash
 npm run dev
 ```
 
-## Database Schema
+The app runs on `http://localhost:3000`.
 
-### Problem
-- `title`: string
-- `link`: string
-- `difficulty`: "Easy" | "Medium" | "Hard"
-- `topic`: string
-- `companies`: string[]
-- `sheet`: "a2z" | "sde" | "core"
-- `order`: number
+## Important Development Note
 
-### Progress
-- `problemId`: ObjectId
-- `solved`: boolean
-- `bookmarked`: boolean
-- `notes`: string
-- `updatedAt`: Date
+Do not run `npm run build` at the same time as `npm run dev` in the same workspace. Both commands write to `.next`, and running them together can corrupt local build artifacts.
 
-## API Routes
-
-- `GET /api/problems?sheet=a2z&difficulty=Easy&topic=Array`
-- `PATCH /api/progress/[id]` - Update solved/bookmarked status
-- `GET /api/stats` - Dashboard statistics
-
-## Design Philosophy
-
-- **Premium SaaS Quality**: Rounded corners, soft shadows, hover animations
-- **Card-Based Layout**: Modern alternative to traditional tables
-- **Optimistic Updates**: Instant UI feedback with server sync
-- **Mobile-First**: Responsive design that works on all devices
-- **Performance**: Server components, caching, minimal re-renders
-
-## Contributing
-
-Built for developers who practice DSA daily. Focus on clean code, great UX, and reliable performance.
-```
-
-2. Create environment files:
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env.local
-```
-
-3. Update the backend env with your MongoDB Atlas URI and JWT secret.
-
-4. Seed starter problems and sheets:
-
-```bash
-npm run seed
-```
-
-5. Start the app:
-
-```bash
-npm run dev
-```
-
-Frontend runs on `http://localhost:3000` and backend runs on `http://localhost:5001`.
-
-## Scripts
-
-- `npm run dev` - run frontend and backend together
-- `npm run build` - production build for both apps
-- `npm run typecheck` - TypeScript validation for both apps
-- `npm run seed` - seed starter problems and default sheets
-
-## API Summary
+## Main API Routes
 
 ### Auth
 
@@ -160,47 +115,24 @@ Frontend runs on `http://localhost:3000` and backend runs on `http://localhost:5
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
-- `PATCH /api/auth/profile`
 
 ### Problems
 
 - `GET /api/problems`
-- `POST /api/problems`
-
-### Sheets
-
-- `GET /api/sheets`
-- `GET /api/sheets/:id`
-- `POST /api/sheets`
 
 ### Progress
 
 - `GET /api/progress`
-- `POST /api/progress/update`
-- `PATCH /api/progress/:id`
+- `GET /api/progress/[id]`
+- `PATCH /api/progress/[id]`
 
-### Dashboard
+### Stats
 
-- `GET /api/dashboard`
-
-## Deployment Notes
-
-- Frontend: deploy `frontend/` to Vercel
-- Backend: deploy `backend/` to Render or Railway
-- Database: MongoDB Atlas
-- Set `CLIENT_URL` on the backend to your deployed frontend URL
-- Set `NEXT_PUBLIC_API_URL` on the frontend to your deployed backend API base URL
-- In production, use a strong `JWT_SECRET` and `sameSite=none` cookies over HTTPS
+- `GET /api/stats`
 
 ## Verification
-
-Validated locally with:
 
 ```bash
 npm run typecheck
 npm run build
 ```
-
-# DSA-Tracker
-# DSA-Tracker
-# DSA-Tracker
