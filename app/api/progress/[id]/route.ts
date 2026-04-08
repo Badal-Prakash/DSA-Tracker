@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserFromRequest } from "@/lib/auth";
 import connectDatabase from "@/lib/db";
 import { ensureProgressIndexes } from "@/lib/progress";
+import { getNextProgressState } from "@/lib/progress-insights";
 import { Progress } from "@/models/Progress";
+import { type Progress as ProgressRecord } from "@/types";
 
 export async function GET(
   request: NextRequest,
@@ -53,12 +55,23 @@ export async function PATCH(
     const { id } = await params;
 
     const body = await request.json();
-    const { solved, bookmarked, notes } = body;
+    const { status, solved, bookmarked, notes } = body;
+    const existingProgress = await Progress.findOne({
+      userId: user.id,
+      problemId: id,
+    }).lean<ProgressRecord | null>();
+    const nextProgressState = getNextProgressState(existingProgress, {
+      status,
+      solved,
+      bookmarked,
+      notes,
+    });
 
     const updateData: any = {};
-    if (solved !== undefined) updateData.solved = solved;
-    if (bookmarked !== undefined) updateData.bookmarked = bookmarked;
-    if (notes !== undefined) updateData.notes = notes;
+    updateData.status = nextProgressState.status;
+    updateData.solved = nextProgressState.solved;
+    updateData.bookmarked = nextProgressState.bookmarked;
+    updateData.notes = nextProgressState.notes;
 
     const progress = await Progress.findOneAndUpdate(
       { userId: user.id, problemId: id },

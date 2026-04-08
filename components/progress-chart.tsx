@@ -70,6 +70,12 @@ export function ProgressChart() {
   }
 
   const progress = stats?.progressPercentage || 0;
+  const goalProgress = stats?.goal.completionPercentage || 0;
+  const recentActivity = stats?.activity.slice(-7) || [];
+  const activityMax = Math.max(
+    1,
+    ...recentActivity.map((day) => day.solved + day.attempted),
+  );
 
   return (
     <Card className="rounded-2xl">
@@ -88,18 +94,71 @@ export function ProgressChart() {
               style={{ width: `${progress}%` }}
             />
           </div>
+          <div className="rounded-2xl border border-border bg-muted/30 p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">Daily Goal</span>
+              <span className="text-sm text-muted-foreground">
+                {stats?.goal.solvedToday || 0}/{stats?.goal.dailySolvedTarget || 0}
+              </span>
+            </div>
+            <div className="mt-3 h-2.5 w-full rounded-full bg-secondary">
+              <div
+                className="h-2.5 rounded-full bg-green-500 transition-all duration-500"
+                style={{ width: `${goalProgress}%` }}
+              />
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {stats?.goal.remaining
+                ? `${stats.goal.remaining} more solve${stats.goal.remaining !== 1 ? "s" : ""} to hit today’s target`
+                : "Daily goal complete. Nice work."}
+            </p>
+          </div>
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
               <div className="text-2xl font-bold text-green-600">{stats?.totalSolved || 0}</div>
               <div className="text-xs text-muted-foreground">Solved</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-blue-600">{stats?.totalProblems || 0}</div>
-              <div className="text-xs text-muted-foreground">Total</div>
+              <div className="text-2xl font-bold text-blue-600">{stats?.attempted || 0}</div>
+              <div className="text-xs text-muted-foreground">Attempted</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-purple-600">{stats?.bookmarked || 0}</div>
-              <div className="text-xs text-muted-foreground">Bookmarked</div>
+              <div className="text-2xl font-bold text-purple-600">{stats?.dueReviews || 0}</div>
+              <div className="text-xs text-muted-foreground">Due Review</div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-border bg-muted/20 p-4">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-sm font-medium">Last 7 days</span>
+              <span className="text-xs text-muted-foreground">
+                solves and attempts
+              </span>
+            </div>
+            <div className="grid grid-cols-7 gap-2">
+              {recentActivity.map((day) => {
+                const total = day.solved + day.attempted;
+                const height = Math.max(12, (total / activityMax) * 72);
+
+                return (
+                  <div key={day.date} className="space-y-2 text-center">
+                    <div className="flex h-20 items-end justify-center rounded-xl bg-muted/40 px-1 py-2">
+                      <div
+                        className="w-full rounded-md bg-primary/80"
+                        style={{ height }}
+                      />
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium">{total}</p>
+                      <p className="text-[10px] text-muted-foreground">
+                        {new Date(day.date).toLocaleDateString(undefined, {
+                          month: "short",
+                          day: "numeric",
+                        })}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

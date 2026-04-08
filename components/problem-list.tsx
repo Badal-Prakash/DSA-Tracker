@@ -9,6 +9,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { fetchJson } from "@/lib/client-fetch";
+import { matchesTopic } from "@/lib/problem-filters";
+import {
+  deriveProgressStatus,
+  getProgressMap,
+  isReviewDue,
+} from "@/lib/progress-insights";
 import { getProgressQueryKey } from "@/lib/query-keys";
 import { useAppStore } from "@/store";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
@@ -83,21 +89,25 @@ export function ProblemList({ sheet }: ProblemListProps) {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [sheet, filters.difficulty, filters.topic, filters.company, filters.search]);
+  }, [
+    sheet,
+    filters.status,
+    filters.difficulty,
+    filters.topic,
+    filters.company,
+    filters.search,
+    filters.sortBy,
+  ]);
 
   const normalizedSearch = filters.search.trim().toLowerCase();
-  const solvedProblemIds = new Set(
-    progressData
-      .filter((progress) => progress.solved)
-      .map((progress) => progress.problemId?.toString()),
-  );
+  const progressMap = getProgressMap(progressData);
 
-  const matchingProblems = problems.filter((problem) => {
+  const matchesBaseFilters = (problem: Problem) => {
     if (filters.difficulty && problem.difficulty !== filters.difficulty) {
       return false;
     }
 
-    if (filters.topic && problem.topic !== filters.topic) {
+    if (filters.topic && !matchesTopic(problem.topic, filters.topic)) {
       return false;
     }
 
@@ -115,17 +125,83 @@ export function ProblemList({ sheet }: ProblemListProps) {
     }
 
     return true;
-  });
-  const visibleProblems = matchingProblems.filter(
-    (problem) => !solvedProblemIds.has(problem._id?.toString()),
-  );
+  };
+
+  const matchesStatusFilter = (problem: Problem) => {
+    const progress = progressMap.get(problem._id?.toString());
+    const status = deriveProgressStatus(progress);
+
+    switch (filters.status) {
+      case "unsolved":
+        return status !== "solved";
+      case "not_started":
+      case "attempted":
+      case "solved":
+        return status === filters.status;
+      case "bookmarked":
+        return Boolean(progress?.bookmarked);
+      case "noted":
+        return Boolean(progress?.notes.trim());
+      case "review":
+        return isReviewDue(progress);
+      default:
+        return true;
+    }
+  };
+
+  const sortProblems = (firstProblem: Problem, secondProblem: Problem) => {
+    if (filters.sortBy === "updated_desc") {
+      const firstUpdatedAt = progressMap.get(firstProblem._id?.toString())?.updatedAt;
+      const secondUpdatedAt = progressMap.get(secondProblem._id?.toString())?.updatedAt;
+
+      if (firstUpdatedAt && secondUpdatedAt) {
+        return (
+          new Date(secondUpdatedAt).getTime() - new Date(firstUpdatedAt).getTime()
+        );
+      }
+
+      if (firstUpdatedAt) {
+        return -1;
+      }
+
+      if (secondUpdatedAt) {
+        return 1;
+      }
+    }
+
+    if (filters.sortBy === "difficulty") {
+      const difficultyRank = {
+        Easy: 0,
+        Medium: 1,
+        Hard: 2,
+      } as const;
+
+      const difficultyDelta =
+        difficultyRank[firstProblem.difficulty] - difficultyRank[secondProblem.difficulty];
+
+      if (difficultyDelta !== 0) {
+        return difficultyDelta;
+      }
+    }
+
+    if (filters.sortBy === "title") {
+      return firstProblem.title.localeCompare(secondProblem.title);
+    }
+
+    return firstProblem.order - secondProblem.order;
+  };
+
+  const baseMatchingProblems = problems.filter(matchesBaseFilters);
+  const matchingProblems = baseMatchingProblems
+    .filter(matchesStatusFilter)
+    .sort(sortProblems);
   const totalPages = Math.max(
     1,
-    Math.ceil(visibleProblems.length / PROBLEMS_PER_PAGE),
+    Math.ceil(matchingProblems.length / PROBLEMS_PER_PAGE),
   );
   const safeCurrentPage = Math.min(currentPage, totalPages);
   const startIndex = (safeCurrentPage - 1) * PROBLEMS_PER_PAGE;
-  const paginatedProblems = visibleProblems.slice(
+  const paginatedProblems = matchingProblems.slice(
     startIndex,
     startIndex + PROBLEMS_PER_PAGE,
   );
@@ -195,7 +271,7 @@ export function ProblemList({ sheet }: ProblemListProps) {
     );
   }
 
-  if (matchingProblems.length === 0) {
+  if (baseMatchingProblems.length === 0) {
     return (
       <div className="text-center py-12">
         <p className="text-muted-foreground">No problems found.</p>
@@ -203,11 +279,13 @@ export function ProblemList({ sheet }: ProblemListProps) {
     );
   }
 
-  if (visibleProblems.length === 0) {
+  if (matchingProblems.length === 0) {
     return (
       <div className="text-center py-12">
         <p className="text-muted-foreground">
-          All matching problems are solved. Check the Solved tab to review them.
+          {filters.status === "unsolved"
+            ? "All matching problems are solved. Use the status filter to review them."
+            : "No problems match your current filters."}
         </p>
       </div>
     );
@@ -218,7 +296,7 @@ export function ProblemList({ sheet }: ProblemListProps) {
       {totalPages > 1 && (
         <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted-foreground">
-            Showing {startIndex + 1}-{endIndex} of {visibleProblems.length} unsolved problems
+            Showing {startIndex + 1}-{endIndex} of {matchingProblems.length} problems
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Button

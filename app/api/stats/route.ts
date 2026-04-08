@@ -2,8 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUserFromRequest } from "@/lib/auth";
 import connectDatabase from "@/lib/db";
 import { ensureProgressIndexes } from "@/lib/progress";
+import {
+  deriveProgressStatus,
+  getActivityByDay,
+  getGoalStats,
+  getSheetBreakdown,
+  getSolvedToday,
+  getTopicBreakdown,
+  isReviewDue,
+} from "@/lib/progress-insights";
 import { Problem } from "@/models/Problem";
 import { Progress } from "@/models/Progress";
+import { type Problem as ProblemRecord, type Progress as ProgressRecord } from "@/types";
 
 export async function GET(request: NextRequest) {
   try {
@@ -16,19 +26,24 @@ export async function GET(request: NextRequest) {
     await connectDatabase();
     await ensureProgressIndexes();
 
-    const totalProblems = await Problem.countDocuments();
-    const solvedProgress = await Progress.countDocuments({ userId: user.id, solved: true });
-    const bookmarkedProgress = await Progress.countDocuments({
-      userId: user.id,
-      bookmarked: true,
-    });
+    const [problems, progressEntries] = await Promise.all([
+      Problem.find().lean<ProblemRecord[]>(),
+      Progress.find({ userId: user.id }).lean<ProgressRecord[]>(),
+    ]);
 
-    const solvedEntries = await Progress.find({ userId: user.id, solved: true })
-      .select("updatedAt")
-      .sort({ updatedAt: -1 });
-
-    const streak = calculateStreak(solvedEntries.map((e) => e.updatedAt));
-
+    const totalProblems = problems.length;
+    const solvedProgress = progressEntries.filter((entry) => entry.solved).length;
+    const attemptedProgress = progressEntries.filter(
+      (entry) => deriveProgressStatus(entry) === "attempted",
+    ).length;
+    const bookmarkedProgress = progressEntries.filter((entry) => entry.bookmarked).length;
+    const notesCount = progressEntries.filter((entry) => entry.notes.trim().length > 0).length;
+    const dueReviews = progressEntries.filter((entry) => isReviewDue(entry)).length;
+    const solvedEntries = progressEntries
+      .filter((entry) => entry.solved)
+      .map((entry) => entry.updatedAt);
+    const streak = calculateStreak(solvedEntries);
+    const solvedToday = getSolvedToday(progressEntries);
     const progressPercentage =
       totalProblems > 0 ? (solvedProgress / totalProblems) * 100 : 0;
 
@@ -38,6 +53,14 @@ export async function GET(request: NextRequest) {
       progressPercentage,
       streak,
       bookmarked: bookmarkedProgress,
+      attempted: attemptedProgress,
+      dueReviews,
+      notesCount,
+      solvedToday,
+      goal: getGoalStats(progressEntries),
+      activity: getActivityByDay(progressEntries),
+      sheetBreakdown: getSheetBreakdown(problems, progressEntries),
+      topicBreakdown: getTopicBreakdown(problems, progressEntries),
     });
   } catch (error) {
     console.error("Error fetching stats:", error);
@@ -48,7 +71,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-function calculateStreak(dates: Date[]): number {
+function calculateStreak(dates: Array<Date | string>): number {
   if (dates.length === 0) return 0;
 
   // Get unique days as YYYY-MM-DD strings

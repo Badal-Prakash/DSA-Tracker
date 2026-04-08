@@ -1,7 +1,10 @@
 import { Suspense } from "react";
+import { PracticeFocus } from "@/components/practice-focus";
 import { StatsCards } from "@/components/stats-cards";
 import { ProgressChart } from "@/components/progress-chart";
 import { RecentActivity } from "@/components/recent-activity";
+import { SheetProgress } from "@/components/sheet-progress";
+import { TopicMastery } from "@/components/topic-mastery";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireAuthenticatedUser } from "@/lib/auth";
 
@@ -19,10 +22,25 @@ export default async function DashboardPage() {
         <StatsCards />
       </Suspense>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid gap-8 xl:grid-cols-2">
         <Suspense fallback={<Skeleton className="h-80 rounded-2xl" />}>
           <ProgressChart />
         </Suspense>
+        <Suspense fallback={<Skeleton className="h-80 rounded-2xl" />}>
+          <PracticeFocus />
+        </Suspense>
+      </div>
+
+      <div className="grid gap-8 xl:grid-cols-2">
+        <Suspense fallback={<Skeleton className="h-80 rounded-2xl" />}>
+          <SheetProgress />
+        </Suspense>
+        <Suspense fallback={<Skeleton className="h-80 rounded-2xl" />}>
+          <TopicMastery />
+        </Suspense>
+      </div>
+
+      <div className="grid gap-8 xl:grid-cols-1">
         <Suspense fallback={<Skeleton className="h-80 rounded-2xl" />}>
           <RecentActivity />
         </Suspense>

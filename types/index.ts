@@ -5,14 +5,17 @@ export type Problem = {
   difficulty: "Easy" | "Medium" | "Hard";
   topic: string;
   companies: string[];
-  sheet: "a2z" | "sde" | "core";
+  sheet: string;
   order: number;
 };
+
+export type ProgressStatus = "not_started" | "attempted" | "solved";
 
 export type Progress = {
   _id: string;
   userId?: string;
   problemId: string;
+  status?: ProgressStatus;
   solved: boolean;
   bookmarked: boolean;
   notes: string;
@@ -25,7 +28,50 @@ export type AuthUser = {
   email: string;
 };
 
-export type ProgressStatus = "not_started" | "attempted" | "solved";
+export type StatusFilter =
+  | "unsolved"
+  | ProgressStatus
+  | "bookmarked"
+  | "noted"
+  | "review";
+
+export type ProblemSortBy =
+  | "sheet_order"
+  | "updated_desc"
+  | "difficulty"
+  | "title";
+
+export type GoalStats = {
+  dailySolvedTarget: number;
+  solvedToday: number;
+  remaining: number;
+  completionPercentage: number;
+};
+
+export type StatsActivityPoint = {
+  date: string;
+  solved: number;
+  attempted: number;
+  bookmarked: number;
+};
+
+export type StatsSheetBreakdown = {
+  sheet: string;
+  label: string;
+  total: number;
+  solved: number;
+  attempted: number;
+  completionPercentage: number;
+};
+
+export type StatsTopicBreakdown = {
+  topic: string;
+  total: number;
+  solved: number;
+  attempted: number;
+  bookmarked: number;
+  completionPercentage: number;
+};
 
 export type Stats = {
   totalSolved: number;
@@ -33,4 +79,12 @@ export type Stats = {
   progressPercentage: number;
   streak: number;
   bookmarked: number;
+  attempted: number;
+  dueReviews: number;
+  notesCount: number;
+  solvedToday: number;
+  goal: GoalStats;
+  activity: StatsActivityPoint[];
+  sheetBreakdown: StatsSheetBreakdown[];
+  topicBreakdown: StatsTopicBreakdown[];
 };

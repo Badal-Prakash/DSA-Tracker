@@ -24,6 +24,8 @@ import {
   Bookmark,
   CircleCheckBig,
   LogOut,
+  NotebookPen,
+  Target,
 } from "lucide-react";
 import { BottomNavigation } from "@/components/bottom-navigation";
 import { AUTH_USER_QUERY_KEY, useAuthUser } from "@/hooks/use-auth-user";
@@ -33,6 +35,8 @@ const navigation = [
   { name: "A2Z Sheet", href: "/sheet/a2z", icon: FileText },
   { name: "SDE Sheet", href: "/sheet/sde", icon: Code },
   { name: "Core Sheet", href: "/sheet/core", icon: BarChart3 },
+  { name: "Revision", href: "/revision", icon: Target },
+  { name: "Notes", href: "/notes", icon: NotebookPen },
   { name: "Solved", href: "/solved", icon: CircleCheckBig },
   { name: "Bookmarks", href: "/bookmarks", icon: Bookmark },
 ];

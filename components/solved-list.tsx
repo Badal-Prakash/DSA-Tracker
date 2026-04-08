@@ -1,16 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { CircleCheckBig } from "lucide-react";
 import { ProblemCard } from "@/components/problem-card";
 import { QueryError } from "@/components/query-error";
+import { ShowMoreButton } from "@/components/show-more-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchJson } from "@/lib/client-fetch";
 import { getProgressQueryKey } from "@/lib/query-keys";
 import { Problem, Progress } from "@/types";
 
+const INITIAL_VISIBLE_ITEMS = 6;
+
 export function SolvedList() {
+  const [expanded, setExpanded] = useState(false);
   const {
     data: user,
     isLoading: authLoading,
@@ -93,6 +98,10 @@ export function SolvedList() {
       ),
     }))
     .filter((item) => item.problem);
+  const visibleSolvedProblems = expanded
+    ? solvedProblems
+    : solvedProblems.slice(0, INITIAL_VISIBLE_ITEMS);
+  const hiddenCount = Math.max(0, solvedProblems.length - visibleSolvedProblems.length);
 
   if (solvedProblems.length === 0) {
     return (
@@ -115,13 +124,18 @@ export function SolvedList() {
       <p className="text-sm text-muted-foreground">
         {solvedProblems.length} problem{solvedProblems.length !== 1 ? "s" : ""} solved
       </p>
-      {solvedProblems.map(({ problem, progress }) => (
+      {visibleSolvedProblems.map(({ problem, progress }) => (
         <ProblemCard
           key={progress._id}
           problem={problem!}
           progress={progress}
         />
       ))}
+      <ShowMoreButton
+        expanded={expanded}
+        hiddenCount={hiddenCount}
+        onToggle={() => setExpanded((current) => !current)}
+      />
     </div>
   );
 }

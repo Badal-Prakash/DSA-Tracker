@@ -63,24 +63,28 @@ export function StatsCards() {
       value: stats?.totalSolved || 0,
       icon: CheckCircle,
       color: "text-green-600 dark:text-green-400",
+      helper: `${Math.round(stats?.progressPercentage || 0)}% overall`,
     },
     {
-      title: "Progress",
-      value: `${Math.round(stats?.progressPercentage || 0)}%`,
+      title: "Attempted",
+      value: stats?.attempted || 0,
       icon: Target,
       color: "text-blue-600 dark:text-blue-400",
+      helper: `${stats?.notesCount || 0} with notes`,
+    },
+    {
+      title: "Review Due",
+      value: stats?.dueReviews || 0,
+      icon: Flame,
+      color: "text-orange-600 dark:text-orange-400",
+      helper: `${stats?.bookmarked || 0} bookmarked`,
     },
     {
       title: "Streak",
       value: stats?.streak || 0,
-      icon: Flame,
-      color: "text-orange-600 dark:text-orange-400",
-    },
-    {
-      title: "Bookmarked",
-      value: stats?.bookmarked || 0,
       icon: Bookmark,
       color: "text-purple-600 dark:text-purple-400",
+      helper: `${stats?.solvedToday || 0} solved today`,
     },
   ];
 
@@ -94,6 +98,7 @@ export function StatsCards() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{card.value}</div>
+            <p className="mt-1 text-xs text-muted-foreground">{card.helper}</p>
           </CardContent>
         </Card>
       ))}

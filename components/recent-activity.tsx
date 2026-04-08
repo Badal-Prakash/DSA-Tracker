@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchJson } from "@/lib/client-fetch";
+import { deriveProgressStatus } from "@/lib/progress-insights";
 import { getProgressQueryKey } from "@/lib/query-keys";
 import { Problem, Progress } from "@/types";
 
@@ -85,7 +86,12 @@ export function RecentActivity() {
 
   // Get recently updated progress entries, sorted by updatedAt
   const recentActivity = (progressData as Progress[] | undefined)
-    ?.filter((p) => p.solved || p.bookmarked)
+    ?.filter(
+      (p) =>
+        deriveProgressStatus(p) !== "not_started" ||
+        p.bookmarked ||
+        p.notes.trim().length > 0,
+    )
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
     .slice(0, 5)
     .map((p) => {
@@ -93,7 +99,15 @@ export function RecentActivity() {
         (prob) => prob._id?.toString() === p.problemId?.toString()
       );
       const timeAgo = getTimeAgo(new Date(p.updatedAt));
-      const action = p.solved ? "Solved" : "Bookmarked";
+      const status = deriveProgressStatus(p);
+      const action =
+        status === "solved"
+          ? "Solved"
+          : p.notes.trim()
+            ? "Noted"
+            : p.bookmarked
+              ? "Bookmarked"
+              : "Attempted";
       return { id: p._id, action, problem: problem?.title || "Unknown", time: timeAgo };
     }) ?? [];
 
@@ -115,7 +129,9 @@ export function RecentActivity() {
                   <p className="text-sm font-medium truncate">{activity.problem}</p>
                   <p className="text-xs text-muted-foreground">{activity.time}</p>
                 </div>
-                <Badge variant={activity.action === "Solved" ? "default" : "secondary"}>
+                <Badge
+                  variant={activity.action === "Solved" ? "default" : "secondary"}
+                >
                   {activity.action}
                 </Badge>
               </div>

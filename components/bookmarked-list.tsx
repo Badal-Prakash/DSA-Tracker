@@ -1,16 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { ProblemCard } from "@/components/problem-card";
 import { QueryError } from "@/components/query-error";
+import { ShowMoreButton } from "@/components/show-more-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchJson } from "@/lib/client-fetch";
 import { getProgressQueryKey } from "@/lib/query-keys";
 import { Bookmark } from "lucide-react";
 import { Problem, Progress } from "@/types";
 
+const INITIAL_VISIBLE_ITEMS = 6;
+
 export function BookmarkedList() {
+  const [expanded, setExpanded] = useState(false);
   const {
     data: user,
     isLoading: authLoading,
@@ -89,6 +94,10 @@ export function BookmarkedList() {
       ),
     }))
     .filter((x) => x.problem);
+  const visibleBookmarked = expanded
+    ? bookmarked
+    : bookmarked.slice(0, INITIAL_VISIBLE_ITEMS);
+  const hiddenCount = Math.max(0, bookmarked.length - visibleBookmarked.length);
 
   if (bookmarked.length === 0) {
     return (
@@ -109,13 +118,18 @@ export function BookmarkedList() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">{bookmarked.length} problem{bookmarked.length !== 1 ? "s" : ""} bookmarked</p>
-      {bookmarked.map(({ problem, progress }) => (
+      {visibleBookmarked.map(({ problem, progress }) => (
         <ProblemCard
           key={progress._id}
           problem={problem!}
           progress={progress}
         />
       ))}
+      <ShowMoreButton
+        expanded={expanded}
+        hiddenCount={hiddenCount}
+        onToggle={() => setExpanded((current) => !current)}
+      />
     </div>
   );
 }

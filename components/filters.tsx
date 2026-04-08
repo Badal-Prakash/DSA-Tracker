@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAppStore } from "@/store";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
 import { fetchJson } from "@/lib/client-fetch";
+import { getTopicOptions, matchesTopic } from "@/lib/problem-filters";
 import { Problem } from "@/types";
 import { Search, X } from "lucide-react";
 
@@ -28,17 +30,50 @@ export function Filters({ sheet }: FiltersProps) {
   const companyOptions = Array.from(
     new Set(problems.flatMap((problem) => problem.companies).filter(Boolean)),
   ).sort((a, b) => a.localeCompare(b));
+  const topicOptions = getTopicOptions(problems);
+
+  useEffect(() => {
+    const nextFilters: Partial<typeof filters> = {};
+
+    if (
+      filters.topic &&
+      !topicOptions.some((topic) => matchesTopic(topic, filters.topic))
+    ) {
+      nextFilters.topic = "";
+    }
+
+    if (
+      filters.company &&
+      !companyOptions.some(
+        (company) => company.toLowerCase() === filters.company.toLowerCase(),
+      )
+    ) {
+      nextFilters.company = "";
+    }
+
+    if (Object.keys(nextFilters).length > 0) {
+      setFilters(nextFilters);
+    }
+  }, [companyOptions, filters, setFilters, topicOptions]);
 
   const clearFilters = () => {
     setFilters({
+      status: "unsolved",
       difficulty: "",
       topic: "",
       company: "",
       search: "",
+      sortBy: "sheet_order",
     });
   };
 
-  const hasFilters = filters.difficulty || filters.topic || filters.company || filters.search;
+  const hasFilters =
+    filters.status !== "unsolved" ||
+    filters.difficulty ||
+    filters.topic ||
+    filters.company ||
+    filters.search ||
+    filters.sortBy !== "sheet_order";
 
   return (
     <div className="space-y-4">
@@ -52,6 +87,28 @@ export function Filters({ sheet }: FiltersProps) {
             className="pl-9"
           />
         </div>
+
+        <Select
+          value={filters.status}
+          onValueChange={(value) =>
+            setFilters({
+              status: value as typeof filters.status,
+            })
+          }
+        >
+          <SelectTrigger className="w-full sm:w-44">
+            <SelectValue placeholder="Status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="unsolved">Unsolved</SelectItem>
+            <SelectItem value="not_started">Not Started</SelectItem>
+            <SelectItem value="attempted">Attempted</SelectItem>
+            <SelectItem value="solved">Solved</SelectItem>
+            <SelectItem value="bookmarked">Bookmarked</SelectItem>
+            <SelectItem value="noted">Has Notes</SelectItem>
+            <SelectItem value="review">Review Due</SelectItem>
+          </SelectContent>
+        </Select>
 
         <Select
           value={filters.difficulty || "all"}
@@ -72,17 +129,35 @@ export function Filters({ sheet }: FiltersProps) {
           value={filters.topic || "all"}
           onValueChange={(value) => setFilters({ topic: value === "all" ? "" : value })}
         >
-          <SelectTrigger className="w-full sm:w-40">
+          <SelectTrigger className="w-full sm:w-48">
             <SelectValue placeholder="Topic" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Topics</SelectItem>
-            <SelectItem value="Array">Array</SelectItem>
-            <SelectItem value="String">String</SelectItem>
-            <SelectItem value="Linked List">Linked List</SelectItem>
-            <SelectItem value="Tree">Tree</SelectItem>
-            <SelectItem value="Graph">Graph</SelectItem>
-            <SelectItem value="Dynamic Programming">DP</SelectItem>
+            {topicOptions.map((topic) => (
+              <SelectItem key={topic} value={topic}>
+                {topic}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={filters.sortBy}
+          onValueChange={(value) =>
+            setFilters({
+              sortBy: value as typeof filters.sortBy,
+            })
+          }
+        >
+          <SelectTrigger className="w-full sm:w-44">
+            <SelectValue placeholder="Sort" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="sheet_order">Sheet Order</SelectItem>
+            <SelectItem value="updated_desc">Recently Updated</SelectItem>
+            <SelectItem value="difficulty">Difficulty</SelectItem>
+            <SelectItem value="title">Title</SelectItem>
           </SelectContent>
         </Select>
 
