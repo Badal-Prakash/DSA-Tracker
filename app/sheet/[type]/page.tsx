@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ProblemList } from "@/components/problem-list";
+import { ProblemSheetClient } from "@/components/ProblemSheetClient";
 import { Filters } from "@/components/filters";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
@@ -29,7 +29,7 @@ export default async function SheetPage({ params }: SheetPageProps) {
       </div>
 
       <Filters sheet={type as SheetType} />
-      <ProblemList sheet={type as SheetType} />
+      <ProblemSheetClient sheet={type as SheetType} />
     </div>
   );
 }
