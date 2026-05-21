@@ -6,6 +6,7 @@ export type ProblemDocument = {
   difficulty: "Easy" | "Medium" | "Hard";
   topic: string;
   companies: string[];
+  sources: string[];
   sheet: string; // slug from DB e.g. "a2z-sheet"
   order: number;
 };
@@ -31,6 +32,10 @@ const problemSchema = new Schema<ProblemDocument>(
       required: true,
     },
     companies: {
+      type: [String],
+      default: [],
+    },
+    sources: {
       type: [String],
       default: [],
     },

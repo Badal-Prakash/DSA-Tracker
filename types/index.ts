@@ -5,6 +5,7 @@ export type Problem = {
   difficulty: "Easy" | "Medium" | "Hard";
   topic: string;
   companies: string[];
+  sources: string[];
   sheet: string;
   order: number;
 };

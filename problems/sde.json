@@ -1,1698 +1,1714 @@
 {
-  "sheet": "Striver SDE Sheet",
-  "description": "Top interview problems for product-based companies",
-  "problems": [
-    {
-      "title": "Valid Sudoku",
-      "link": "https://leetcode.com/problems/valid-sudoku",
-      "difficulty": "Medium",
-      "topic": "Matrix",
-      "companies": ["Amazon"],
-      "order": 101
-    },
-    {
-      "title": "Sudoku Solver",
-      "link": "https://leetcode.com/problems/sudoku-solver",
-      "difficulty": "Hard",
-      "topic": "Backtracking",
-      "companies": ["Google"],
-      "order": 102
-    },
-
-    {
-      "title": "Word Search",
-      "link": "https://leetcode.com/problems/word-search",
-      "difficulty": "Medium",
-      "topic": "Backtracking",
-      "companies": ["Amazon"],
-      "order": 103
-    },
-
-    {
-      "title": "Palindrome Partitioning",
-      "link": "https://leetcode.com/problems/palindrome-partitioning",
-      "difficulty": "Medium",
-      "topic": "Backtracking",
-      "companies": ["Amazon"],
-      "order": 104
-    },
-
-    {
-      "title": "Word Break",
-      "link": "https://leetcode.com/problems/word-break",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 105
-    },
-    {
-      "title": "Word Break II",
-      "link": "https://leetcode.com/problems/word-break-ii",
-      "difficulty": "Hard",
-      "topic": "DP/Backtracking",
-      "companies": ["Amazon"],
-      "order": 106
-    },
-
-    {
-      "title": "Longest Palindromic Subsequence",
-      "link": "https://leetcode.com/problems/longest-palindromic-subsequence",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 107
-    },
-    {
-      "title": "Minimum Insertions to Make String Palindrome",
-      "link": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Google"],
-      "order": 108
-    },
-
-    {
-      "title": "Shortest Common Supersequence",
-      "link": "https://leetcode.com/problems/shortest-common-supersequence",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 109
-    },
-
-    {
-      "title": "Distinct Subsequences",
-      "link": "https://leetcode.com/problems/distinct-subsequences",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 110
-    },
-
-    {
-      "title": "Matrix Chain Multiplication (GFG)",
-      "link": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 111
-    },
-
-    {
-      "title": "Burst Balloons",
-      "link": "https://leetcode.com/problems/burst-balloons",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Google"],
-      "order": 112
-    },
-
-    {
-      "title": "Minimum Cost to Cut a Stick",
-      "link": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 113
-    },
-
-    {
-      "title": "Partition Array for Maximum Sum",
-      "link": "https://leetcode.com/problems/partition-array-for-maximum-sum",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 114
-    },
-
-    {
-      "title": "Boolean Parenthesization (GFG)",
-      "link": "https://www.geeksforgeeks.org/boolean-parenthesization-problem-dp-37/",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 115
-    },
-
-    {
-      "title": "Evaluate Reverse Polish Notation",
-      "link": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 116
-    },
-
-    {
-      "title": "Basic Calculator II",
-      "link": "https://leetcode.com/problems/basic-calculator-ii",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Google"],
-      "order": 117
-    },
-
-    {
-      "title": "Simplify Path",
-      "link": "https://leetcode.com/problems/simplify-path",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 118
-    },
-
-    {
-      "title": "Decode String",
-      "link": "https://leetcode.com/problems/decode-string",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 119
-    },
-
-    {
-      "title": "Asteroid Collision",
-      "link": "https://leetcode.com/problems/asteroid-collision",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 120
-    },
-
-    {
-      "title": "Remove K Digits",
-      "link": "https://leetcode.com/problems/remove-k-digits",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 121
-    },
-
-    {
-      "title": "Score of Parentheses",
-      "link": "https://leetcode.com/problems/score-of-parentheses",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Google"],
-      "order": 122
-    },
-
-    {
-      "title": "Number of Islands II",
-      "link": "https://leetcode.com/problems/number-of-islands-ii",
-      "difficulty": "Hard",
-      "topic": "Graph/DSU",
-      "companies": ["Amazon"],
-      "order": 123
-    },
-
-    {
-      "title": "Accounts Merge",
-      "link": "https://leetcode.com/problems/accounts-merge",
-      "difficulty": "Medium",
-      "topic": "Graph/DSU",
-      "companies": ["Google"],
-      "order": 124
-    },
-
-    {
-      "title": "Redundant Connection",
-      "link": "https://leetcode.com/problems/redundant-connection",
-      "difficulty": "Medium",
-      "topic": "Graph/DSU",
-      "companies": ["Amazon"],
-      "order": 125
-    },
-
-    {
-      "title": "Number of Provinces",
-      "link": "https://leetcode.com/problems/number-of-provinces",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 126
-    },
-
-    {
-      "title": "Eventual Safe States",
-      "link": "https://leetcode.com/problems/find-eventual-safe-states",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 127
-    },
-
-    {
-      "title": "Alien Dictionary",
-      "link": "https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 128
-    },
-
-    {
-      "title": "Strongly Connected Components",
-      "link": "https://www.geeksforgeeks.org/kosarajus-algorithm-in-c/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 129
-    },
-
-    {
-      "title": "Bridges in Graph",
-      "link": "https://www.geeksforgeeks.org/bridge-in-a-graph/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 130
-    },
-
-    {
-      "title": "Articulation Points",
-      "link": "https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 131
-    },
-
-    {
-      "title": "Shortest Path in Binary Matrix",
-      "link": "https://leetcode.com/problems/shortest-path-in-binary-matrix",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 132
-    },
-
-    {
-      "title": "Cheapest Flights Within K Stops",
-      "link": "https://leetcode.com/problems/cheapest-flights-within-k-stops",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 133
-    },
-
-    {
-      "title": "Path With Minimum Effort",
-      "link": "https://leetcode.com/problems/path-with-minimum-effort",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 134
-    },
-
-    {
-      "title": "Swim in Rising Water",
-      "link": "https://leetcode.com/problems/swim-in-rising-water",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 135
-    },
-
-    {
-      "title": "Word Ladder",
-      "link": "https://leetcode.com/problems/word-ladder",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 136
-    },
-
-    {
-      "title": "Word Ladder II",
-      "link": "https://leetcode.com/problems/word-ladder-ii",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 137
-    },
-
-    {
-      "title": "All Paths From Source to Target",
-      "link": "https://leetcode.com/problems/all-paths-from-source-to-target",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 138
-    },
-
-    {
-      "title": "Minimum Height Trees",
-      "link": "https://leetcode.com/problems/minimum-height-trees",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 139
-    },
-
-    {
-      "title": "Reconstruct Itinerary",
-      "link": "https://leetcode.com/problems/reconstruct-itinerary",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 140
-    },
-
-    {
-      "title": "Kth Largest Element in Stream",
-      "link": "https://leetcode.com/problems/kth-largest-element-in-a-stream",
-      "difficulty": "Easy",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 141
-    },
-
-    {
-      "title": "Merge k Sorted Lists",
-      "link": "https://leetcode.com/problems/merge-k-sorted-lists",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 142
-    },
-
-    {
-      "title": "Find K Pairs with Smallest Sums",
-      "link": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums",
-      "difficulty": "Medium",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 143
-    },
-
-    {
-      "title": "K Closest Points to Origin",
-      "link": "https://leetcode.com/problems/k-closest-points-to-origin",
-      "difficulty": "Medium",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 144
-    },
-
-    {
-      "title": "Maximum Performance of a Team",
-      "link": "https://leetcode.com/problems/maximum-performance-of-a-team",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 145
-    },
-
-    {
-      "title": "IPO",
-      "link": "https://leetcode.com/problems/ipo",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Google"],
-      "order": 146
-    },
-
-    {
-      "title": "Skyline Problem",
-      "link": "https://leetcode.com/problems/the-skyline-problem",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Google"],
-      "order": 147
-    },
-
-    {
-      "title": "Longest Happy Prefix",
-      "link": "https://leetcode.com/problems/longest-happy-prefix",
-      "difficulty": "Hard",
-      "topic": "String",
-      "companies": ["Google"],
-      "order": 148
-    },
-
-    {
-      "title": "Z Algorithm (GFG)",
-      "link": "https://www.geeksforgeeks.org/z-algorithm-linear-time-pattern-searching-algorithm/",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 149
-    },
-
-    {
-      "title": "KMP Algorithm (GFG)",
-      "link": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 150
-    },
-
-    {
-      "title": "Trie Implementation",
-      "link": "https://leetcode.com/problems/implement-trie-prefix-tree",
-      "difficulty": "Medium",
-      "topic": "Trie",
-      "companies": ["Amazon"],
-      "order": 151
-    },
-
-    {
-      "title": "Maximum XOR of Two Numbers",
-      "link": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array",
-      "difficulty": "Medium",
-      "topic": "Trie",
-      "companies": ["Amazon"],
-      "order": 152
-    },
-
-    {
-      "title": "Offline Queries XOR",
-      "link": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array",
-      "difficulty": "Hard",
-      "topic": "Trie",
-      "companies": ["Google"],
-      "order": 153
-    },
-
-    {
-      "title": "Segment Tree Build (GFG)",
-      "link": "https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/",
-      "difficulty": "Medium",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 154
-    },
-
-    {
-      "title": "Segment Tree Query",
-      "link": "https://www.geeksforgeeks.org/segment-tree-set-2-range-maximum-query-node-update/",
-      "difficulty": "Medium",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 155
-    },
-
-    {
-      "title": "Lazy Propagation",
-      "link": "https://www.geeksforgeeks.org/lazy-propagation-in-segment-tree/",
-      "difficulty": "Hard",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 156
-    },
-
-    {
-      "title": "Fenwick Tree (BIT)",
-      "link": "https://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/",
-      "difficulty": "Medium",
-      "topic": "Fenwick Tree",
-      "companies": ["Amazon"],
-      "order": 157
-    },
-
-    {
-      "title": "Mo's Algorithm",
-      "link": "https://www.geeksforgeeks.org/mos-algorithm-query-square-root-decomposition-set-1-introduction/",
-      "difficulty": "Hard",
-      "topic": "Advanced",
-      "companies": ["Amazon"],
-      "order": 158
-    },
-
-    {
-      "title": "Square Root Decomposition",
-      "link": "https://www.geeksforgeeks.org/square-root-sqrt-decomposition-algorithm/",
-      "difficulty": "Medium",
-      "topic": "Advanced",
-      "companies": ["Amazon"],
-      "order": 159
-    },
-
-    {
-      "title": "Heavy Light Decomposition",
-      "link": "https://www.geeksforgeeks.org/heavy-light-decomposition-set-1-introduction/",
-      "difficulty": "Hard",
-      "topic": "Advanced",
-      "companies": ["Google"],
-      "order": 160
-    },
-
-    {
-      "title": "Final Mock 1",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Amazon"],
-      "order": 161
-    },
-    {
-      "title": "Final Mock 2",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Google"],
-      "order": 162
-    },
-    {
-      "title": "Final Mock 3",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Microsoft"],
-      "order": 163
-    },
-
-    {
-      "title": "Revision Round 1",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Amazon"],
-      "order": 164
-    },
-    {
-      "title": "Revision Round 2",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Google"],
-      "order": 165
-    },
-
-    {
-      "title": "Ultimate Interview Prep",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Interview",
-      "companies": ["Amazon"],
-      "order": 166
-    },
-
-    {
-      "title": "Final Assessment",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Assessment",
-      "companies": ["Google"],
-      "order": 167
-    },
-
-    {
-      "title": "Ultimate Revision",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Amazon"],
-      "order": 168
-    },
-
-    {
-      "title": "Final Practice",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Practice",
-      "companies": ["Amazon"],
-      "order": 169
-    },
-
-    {
-      "title": "Endgame Round",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Google"],
-      "order": 170
-    },
-
-    {
-      "title": "Final Wrap Up",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Completion",
-      "companies": ["All"],
-      "order": 180
-    },
-    {
-      "title": "Valid Sudoku",
-      "link": "https://leetcode.com/problems/valid-sudoku",
-      "difficulty": "Medium",
-      "topic": "Matrix",
-      "companies": ["Amazon"],
-      "order": 101
-    },
-    {
-      "title": "Sudoku Solver",
-      "link": "https://leetcode.com/problems/sudoku-solver",
-      "difficulty": "Hard",
-      "topic": "Backtracking",
-      "companies": ["Google"],
-      "order": 102
-    },
-
-    {
-      "title": "Word Search",
-      "link": "https://leetcode.com/problems/word-search",
-      "difficulty": "Medium",
-      "topic": "Backtracking",
-      "companies": ["Amazon"],
-      "order": 103
-    },
-
-    {
-      "title": "Palindrome Partitioning",
-      "link": "https://leetcode.com/problems/palindrome-partitioning",
-      "difficulty": "Medium",
-      "topic": "Backtracking",
-      "companies": ["Amazon"],
-      "order": 104
-    },
-
-    {
-      "title": "Word Break",
-      "link": "https://leetcode.com/problems/word-break",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 105
-    },
-    {
-      "title": "Word Break II",
-      "link": "https://leetcode.com/problems/word-break-ii",
-      "difficulty": "Hard",
-      "topic": "DP/Backtracking",
-      "companies": ["Amazon"],
-      "order": 106
-    },
-
-    {
-      "title": "Longest Palindromic Subsequence",
-      "link": "https://leetcode.com/problems/longest-palindromic-subsequence",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 107
-    },
-    {
-      "title": "Minimum Insertions to Make String Palindrome",
-      "link": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Google"],
-      "order": 108
-    },
-
-    {
-      "title": "Shortest Common Supersequence",
-      "link": "https://leetcode.com/problems/shortest-common-supersequence",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 109
-    },
-
-    {
-      "title": "Distinct Subsequences",
-      "link": "https://leetcode.com/problems/distinct-subsequences",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 110
-    },
-
-    {
-      "title": "Matrix Chain Multiplication (GFG)",
-      "link": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 111
-    },
-
-    {
-      "title": "Burst Balloons",
-      "link": "https://leetcode.com/problems/burst-balloons",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Google"],
-      "order": 112
-    },
-
-    {
-      "title": "Minimum Cost to Cut a Stick",
-      "link": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 113
-    },
-
-    {
-      "title": "Partition Array for Maximum Sum",
-      "link": "https://leetcode.com/problems/partition-array-for-maximum-sum",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 114
-    },
-
-    {
-      "title": "Boolean Parenthesization (GFG)",
-      "link": "https://www.geeksforgeeks.org/boolean-parenthesization-problem-dp-37/",
-      "difficulty": "Hard",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 115
-    },
-
-    {
-      "title": "Evaluate Reverse Polish Notation",
-      "link": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 116
-    },
-
-    {
-      "title": "Basic Calculator II",
-      "link": "https://leetcode.com/problems/basic-calculator-ii",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Google"],
-      "order": 117
-    },
-
-    {
-      "title": "Simplify Path",
-      "link": "https://leetcode.com/problems/simplify-path",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 118
-    },
-
-    {
-      "title": "Decode String",
-      "link": "https://leetcode.com/problems/decode-string",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 119
-    },
-
-    {
-      "title": "Asteroid Collision",
-      "link": "https://leetcode.com/problems/asteroid-collision",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 120
-    },
-
-    {
-      "title": "Remove K Digits",
-      "link": "https://leetcode.com/problems/remove-k-digits",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 121
-    },
-
-    {
-      "title": "Score of Parentheses",
-      "link": "https://leetcode.com/problems/score-of-parentheses",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Google"],
-      "order": 122
-    },
-
-    {
-      "title": "Number of Islands II",
-      "link": "https://leetcode.com/problems/number-of-islands-ii",
-      "difficulty": "Hard",
-      "topic": "Graph/DSU",
-      "companies": ["Amazon"],
-      "order": 123
-    },
-
-    {
-      "title": "Accounts Merge",
-      "link": "https://leetcode.com/problems/accounts-merge",
-      "difficulty": "Medium",
-      "topic": "Graph/DSU",
-      "companies": ["Google"],
-      "order": 124
-    },
-
-    {
-      "title": "Redundant Connection",
-      "link": "https://leetcode.com/problems/redundant-connection",
-      "difficulty": "Medium",
-      "topic": "Graph/DSU",
-      "companies": ["Amazon"],
-      "order": 125
-    },
-
-    {
-      "title": "Number of Provinces",
-      "link": "https://leetcode.com/problems/number-of-provinces",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 126
-    },
-
-    {
-      "title": "Eventual Safe States",
-      "link": "https://leetcode.com/problems/find-eventual-safe-states",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 127
-    },
-
-    {
-      "title": "Alien Dictionary",
-      "link": "https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 128
-    },
-
-    {
-      "title": "Strongly Connected Components",
-      "link": "https://www.geeksforgeeks.org/kosarajus-algorithm-in-c/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 129
-    },
-
-    {
-      "title": "Bridges in Graph",
-      "link": "https://www.geeksforgeeks.org/bridge-in-a-graph/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 130
-    },
-
-    {
-      "title": "Articulation Points",
-      "link": "https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 131
-    },
-
-    {
-      "title": "Shortest Path in Binary Matrix",
-      "link": "https://leetcode.com/problems/shortest-path-in-binary-matrix",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 132
-    },
-
-    {
-      "title": "Cheapest Flights Within K Stops",
-      "link": "https://leetcode.com/problems/cheapest-flights-within-k-stops",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 133
-    },
-
-    {
-      "title": "Path With Minimum Effort",
-      "link": "https://leetcode.com/problems/path-with-minimum-effort",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 134
-    },
-
-    {
-      "title": "Swim in Rising Water",
-      "link": "https://leetcode.com/problems/swim-in-rising-water",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 135
-    },
-
-    {
-      "title": "Word Ladder",
-      "link": "https://leetcode.com/problems/word-ladder",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 136
-    },
-
-    {
-      "title": "Word Ladder II",
-      "link": "https://leetcode.com/problems/word-ladder-ii",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 137
-    },
-
-    {
-      "title": "All Paths From Source to Target",
-      "link": "https://leetcode.com/problems/all-paths-from-source-to-target",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 138
-    },
-
-    {
-      "title": "Minimum Height Trees",
-      "link": "https://leetcode.com/problems/minimum-height-trees",
-      "difficulty": "Medium",
-      "topic": "Graph",
-      "companies": ["Amazon"],
-      "order": 139
-    },
-
-    {
-      "title": "Reconstruct Itinerary",
-      "link": "https://leetcode.com/problems/reconstruct-itinerary",
-      "difficulty": "Hard",
-      "topic": "Graph",
-      "companies": ["Google"],
-      "order": 140
-    },
-
-    {
-      "title": "Kth Largest Element in Stream",
-      "link": "https://leetcode.com/problems/kth-largest-element-in-a-stream",
-      "difficulty": "Easy",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 141
-    },
-
-    {
-      "title": "Merge k Sorted Lists",
-      "link": "https://leetcode.com/problems/merge-k-sorted-lists",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 142
-    },
-
-    {
-      "title": "Find K Pairs with Smallest Sums",
-      "link": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums",
-      "difficulty": "Medium",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 143
-    },
-
-    {
-      "title": "K Closest Points to Origin",
-      "link": "https://leetcode.com/problems/k-closest-points-to-origin",
-      "difficulty": "Medium",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 144
-    },
-
-    {
-      "title": "Maximum Performance of a Team",
-      "link": "https://leetcode.com/problems/maximum-performance-of-a-team",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Amazon"],
-      "order": 145
-    },
-
-    {
-      "title": "IPO",
-      "link": "https://leetcode.com/problems/ipo",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Google"],
-      "order": 146
-    },
-
-    {
-      "title": "Skyline Problem",
-      "link": "https://leetcode.com/problems/the-skyline-problem",
-      "difficulty": "Hard",
-      "topic": "Heap",
-      "companies": ["Google"],
-      "order": 147
-    },
-
-    {
-      "title": "Longest Happy Prefix",
-      "link": "https://leetcode.com/problems/longest-happy-prefix",
-      "difficulty": "Hard",
-      "topic": "String",
-      "companies": ["Google"],
-      "order": 148
-    },
-
-    {
-      "title": "Z Algorithm (GFG)",
-      "link": "https://www.geeksforgeeks.org/z-algorithm-linear-time-pattern-searching-algorithm/",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 149
-    },
-
-    {
-      "title": "KMP Algorithm (GFG)",
-      "link": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 150
-    },
-
-    {
-      "title": "Trie Implementation",
-      "link": "https://leetcode.com/problems/implement-trie-prefix-tree",
-      "difficulty": "Medium",
-      "topic": "Trie",
-      "companies": ["Amazon"],
-      "order": 151
-    },
-
-    {
-      "title": "Maximum XOR of Two Numbers",
-      "link": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array",
-      "difficulty": "Medium",
-      "topic": "Trie",
-      "companies": ["Amazon"],
-      "order": 152
-    },
-
-    {
-      "title": "Offline Queries XOR",
-      "link": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array",
-      "difficulty": "Hard",
-      "topic": "Trie",
-      "companies": ["Google"],
-      "order": 153
-    },
-
-    {
-      "title": "Segment Tree Build (GFG)",
-      "link": "https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/",
-      "difficulty": "Medium",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 154
-    },
-
-    {
-      "title": "Segment Tree Query",
-      "link": "https://www.geeksforgeeks.org/segment-tree-set-2-range-maximum-query-node-update/",
-      "difficulty": "Medium",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 155
-    },
-
-    {
-      "title": "Lazy Propagation",
-      "link": "https://www.geeksforgeeks.org/lazy-propagation-in-segment-tree/",
-      "difficulty": "Hard",
-      "topic": "Segment Tree",
-      "companies": ["Amazon"],
-      "order": 156
-    },
-
-    {
-      "title": "Fenwick Tree (BIT)",
-      "link": "https://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/",
-      "difficulty": "Medium",
-      "topic": "Fenwick Tree",
-      "companies": ["Amazon"],
-      "order": 157
-    },
-
-    {
-      "title": "Mo's Algorithm",
-      "link": "https://www.geeksforgeeks.org/mos-algorithm-query-square-root-decomposition-set-1-introduction/",
-      "difficulty": "Hard",
-      "topic": "Advanced",
-      "companies": ["Amazon"],
-      "order": 158
-    },
-
-    {
-      "title": "Square Root Decomposition",
-      "link": "https://www.geeksforgeeks.org/square-root-sqrt-decomposition-algorithm/",
-      "difficulty": "Medium",
-      "topic": "Advanced",
-      "companies": ["Amazon"],
-      "order": 159
-    },
-
-    {
-      "title": "Heavy Light Decomposition",
-      "link": "https://www.geeksforgeeks.org/heavy-light-decomposition-set-1-introduction/",
-      "difficulty": "Hard",
-      "topic": "Advanced",
-      "companies": ["Google"],
-      "order": 160
-    },
-
-    {
-      "title": "Final Mock 1",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Amazon"],
-      "order": 161
-    },
-    {
-      "title": "Final Mock 2",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Google"],
-      "order": 162
-    },
-    {
-      "title": "Final Mock 3",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Microsoft"],
-      "order": 163
-    },
-
-    {
-      "title": "Revision Round 1",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Amazon"],
-      "order": 164
-    },
-    {
-      "title": "Revision Round 2",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Google"],
-      "order": 165
-    },
-
-    {
-      "title": "Ultimate Interview Prep",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Interview",
-      "companies": ["Amazon"],
-      "order": 166
-    },
-
-    {
-      "title": "Final Assessment",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Assessment",
-      "companies": ["Google"],
-      "order": 167
-    },
-
-    {
-      "title": "Ultimate Revision",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Revision",
-      "companies": ["Amazon"],
-      "order": 168
-    },
-
-    {
-      "title": "Final Practice",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Practice",
-      "companies": ["Amazon"],
-      "order": 169
-    },
-
-    {
-      "title": "Endgame Round",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Mock",
-      "companies": ["Google"],
-      "order": 170
-    },
-
-    {
-      "title": "Final Wrap Up",
-      "link": "https://leetcode.com/problemset/",
-      "difficulty": "Mixed",
-      "topic": "Completion",
-      "companies": ["All"],
-      "order": 180
-    },
-    {
-      "title": "Set Matrix Zeroes",
-      "link": "https://leetcode.com/problems/set-matrix-zeroes",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 1
-    },
-    {
-      "title": "Pascal's Triangle",
-      "link": "https://leetcode.com/problems/pascals-triangle",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Google"],
-      "order": 2
-    },
-    {
-      "title": "Next Permutation",
-      "link": "https://leetcode.com/problems/next-permutation",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Google"],
-      "order": 3
-    },
-    {
-      "title": "Maximum Subarray",
-      "link": "https://leetcode.com/problems/maximum-subarray",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Microsoft"],
-      "order": 4
-    },
-    {
-      "title": "Sort Colors",
-      "link": "https://leetcode.com/problems/sort-colors",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 5
-    },
-
-    {
-      "title": "Buy and Sell Stock",
-      "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 6
-    },
-    {
-      "title": "Rotate Matrix",
-      "link": "https://leetcode.com/problems/rotate-image",
-      "difficulty": "Medium",
-      "topic": "Matrix",
-      "companies": ["Amazon"],
-      "order": 7
-    },
-    {
-      "title": "Merge Overlapping Intervals",
-      "link": "https://leetcode.com/problems/merge-intervals",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 8
-    },
-    {
-      "title": "Merge Sorted Array",
-      "link": "https://leetcode.com/problems/merge-sorted-array",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Microsoft"],
-      "order": 9
-    },
-    {
-      "title": "Find Duplicate Number",
-      "link": "https://leetcode.com/problems/find-the-duplicate-number",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 10
-    },
-
-    {
-      "title": "Repeat and Missing Number",
-      "link": "https://www.geeksforgeeks.org/find-a-repeating-and-a-missing-number/",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 11
-    },
-    {
-      "title": "Inversion Count",
-      "link": "https://www.geeksforgeeks.org/counting-inversions/",
-      "difficulty": "Hard",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 12
-    },
-    {
-      "title": "Search in 2D Matrix",
-      "link": "https://leetcode.com/problems/search-a-2d-matrix",
-      "difficulty": "Medium",
-      "topic": "Binary Search",
-      "companies": ["Amazon"],
-      "order": 13
-    },
-    {
-      "title": "Power of X^N",
-      "link": "https://leetcode.com/problems/powx-n",
-      "difficulty": "Medium",
-      "topic": "Math",
-      "companies": ["Amazon"],
-      "order": 14
-    },
-    {
-      "title": "Majority Element",
-      "link": "https://leetcode.com/problems/majority-element",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 15
-    },
-
-    {
-      "title": "Majority Element II",
-      "link": "https://leetcode.com/problems/majority-element-ii",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 16
-    },
-    {
-      "title": "Grid Unique Paths",
-      "link": "https://leetcode.com/problems/unique-paths",
-      "difficulty": "Medium",
-      "topic": "DP",
-      "companies": ["Amazon"],
-      "order": 17
-    },
-    {
-      "title": "Reverse Pairs",
-      "link": "https://leetcode.com/problems/reverse-pairs",
-      "difficulty": "Hard",
-      "topic": "Array",
-      "companies": ["Google"],
-      "order": 18
-    },
-    {
-      "title": "2 Sum",
-      "link": "https://leetcode.com/problems/two-sum",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 19
-    },
-    {
-      "title": "4 Sum",
-      "link": "https://leetcode.com/problems/4sum",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 20
-    },
-
-    {
-      "title": "Longest Consecutive Sequence",
-      "link": "https://leetcode.com/problems/longest-consecutive-sequence",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Google"],
-      "order": 21
-    },
-
-    {
-      "title": "Reverse Linked List",
-      "link": "https://leetcode.com/problems/reverse-linked-list",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 22
-    },
-    {
-      "title": "Middle of Linked List",
-      "link": "https://leetcode.com/problems/middle-of-the-linked-list",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 23
-    },
-    {
-      "title": "Merge Two Sorted Lists",
-      "link": "https://leetcode.com/problems/merge-two-sorted-lists",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Microsoft"],
-      "order": 24
-    },
-    {
-      "title": "Remove Nth Node",
-      "link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list",
-      "difficulty": "Medium",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 25
-    },
-
-    {
-      "title": "Add Two Numbers",
-      "link": "https://leetcode.com/problems/add-two-numbers",
-      "difficulty": "Medium",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 26
-    },
-    {
-      "title": "Delete Node in Linked List",
-      "link": "https://leetcode.com/problems/delete-node-in-a-linked-list",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 27
-    },
-
-    {
-      "title": "Intersection of Two Linked Lists",
-      "link": "https://leetcode.com/problems/intersection-of-two-linked-lists",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 28
-    },
-
-    {
-      "title": "Linked List Cycle",
-      "link": "https://leetcode.com/problems/linked-list-cycle",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Google"],
-      "order": 29
-    },
-    {
-      "title": "Palindrome Linked List",
-      "link": "https://leetcode.com/problems/palindrome-linked-list",
-      "difficulty": "Easy",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 30
-    },
-
-    {
-      "title": "Reverse Nodes in K Group",
-      "link": "https://leetcode.com/problems/reverse-nodes-in-k-group",
-      "difficulty": "Hard",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 31
-    },
-
-    {
-      "title": "Flatten Linked List",
-      "link": "https://www.geeksforgeeks.org/flattening-a-linked-list/",
-      "difficulty": "Medium",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 32
-    },
-
-    {
-      "title": "Rotate Linked List",
-      "link": "https://leetcode.com/problems/rotate-list",
-      "difficulty": "Medium",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 33
-    },
-
-    {
-      "title": "Copy List with Random Pointer",
-      "link": "https://leetcode.com/problems/copy-list-with-random-pointer",
-      "difficulty": "Medium",
-      "topic": "Linked List",
-      "companies": ["Amazon"],
-      "order": 34
-    },
-
-    {
-      "title": "3 Sum",
-      "link": "https://leetcode.com/problems/3sum",
-      "difficulty": "Medium",
-      "topic": "Array",
-      "companies": ["Meta"],
-      "order": 35
-    },
-
-    {
-      "title": "Trapping Rain Water",
-      "link": "https://leetcode.com/problems/trapping-rain-water",
-      "difficulty": "Hard",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 36
-    },
-
-    {
-      "title": "Remove Duplicates from Sorted Array",
-      "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-array",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 37
-    },
-
-    {
-      "title": "Max Consecutive Ones",
-      "link": "https://leetcode.com/problems/max-consecutive-ones",
-      "difficulty": "Easy",
-      "topic": "Array",
-      "companies": ["Amazon"],
-      "order": 38
-    },
-
-    {
-      "title": "Longest Substring Without Repeating Characters",
-      "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
-      "difficulty": "Medium",
-      "topic": "Sliding Window",
-      "companies": ["Amazon"],
-      "order": 39
-    },
-
-    {
-      "title": "Longest Palindromic Substring",
-      "link": "https://leetcode.com/problems/longest-palindromic-substring",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 40
-    },
-
-    {
-      "title": "Reverse Words in a String",
-      "link": "https://leetcode.com/problems/reverse-words-in-a-string",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 41
-    },
-
-    {
-      "title": "Roman to Integer",
-      "link": "https://leetcode.com/problems/roman-to-integer",
-      "difficulty": "Easy",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 42
-    },
-
-    {
-      "title": "Integer to Roman",
-      "link": "https://leetcode.com/problems/integer-to-roman",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 43
-    },
-
-    {
-      "title": "String to Integer (atoi)",
-      "link": "https://leetcode.com/problems/string-to-integer-atoi",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 44
-    },
-
-    {
-      "title": "Valid Anagram",
-      "link": "https://leetcode.com/problems/valid-anagram",
-      "difficulty": "Easy",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 45
-    },
-
-    {
-      "title": "Group Anagrams",
-      "link": "https://leetcode.com/problems/group-anagrams",
-      "difficulty": "Medium",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 46
-    },
-
-    {
-      "title": "Longest Common Prefix",
-      "link": "https://leetcode.com/problems/longest-common-prefix",
-      "difficulty": "Easy",
-      "topic": "String",
-      "companies": ["Amazon"],
-      "order": 47
-    },
-
-    {
-      "title": "Minimum Window Substring",
-      "link": "https://leetcode.com/problems/minimum-window-substring",
-      "difficulty": "Hard",
-      "topic": "Sliding Window",
-      "companies": ["Amazon"],
-      "order": 48
-    },
-
-    {
-      "title": "Valid Parentheses",
-      "link": "https://leetcode.com/problems/valid-parentheses",
-      "difficulty": "Easy",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 49
-    },
-
-    {
-      "title": "Min Stack",
-      "link": "https://leetcode.com/problems/min-stack",
-      "difficulty": "Medium",
-      "topic": "Stack",
-      "companies": ["Amazon"],
-      "order": 50
+  "metadata": {
+    "sheet_name": "Striver SDE Sheet",
+    "description": "The raw SDE sheet including all mock and practice markers.",
+    "total_problems": 192,
+    "version": "1.0"
+  },
+  "curriculum": [
+    {
+      "group_id": 1,
+      "group_name": "Advanced",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 1,
+          "title": "Mo's Algorithm",
+          "platform_link": "https://www.geeksforgeeks.org/mos-algorithm-query-square-root-decomposition-set-1-introduction/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 2,
+          "title": "Mo's Algorithm",
+          "platform_link": "https://www.geeksforgeeks.org/mos-algorithm-query-square-root-decomposition-set-1-introduction/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 3,
+          "title": "Square Root Decomposition",
+          "platform_link": "https://www.geeksforgeeks.org/square-root-sqrt-decomposition-algorithm/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 4,
+          "title": "Square Root Decomposition",
+          "platform_link": "https://www.geeksforgeeks.org/square-root-sqrt-decomposition-algorithm/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 5,
+          "title": "Heavy Light Decomposition",
+          "platform_link": "https://www.geeksforgeeks.org/heavy-light-decomposition-set-1-introduction/",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 6,
+          "title": "Heavy Light Decomposition",
+          "platform_link": "https://www.geeksforgeeks.org/heavy-light-decomposition-set-1-introduction/",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 2,
+      "group_name": "Array",
+      "total_in_group": 21,
+      "problems": [
+        {
+          "problem_id": 7,
+          "title": "Set Matrix Zeroes",
+          "platform_link": "https://leetcode.com/problems/set-matrix-zeroes",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 8,
+          "title": "Pascal's Triangle",
+          "platform_link": "https://leetcode.com/problems/pascals-triangle",
+          "difficulty": "Easy",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 9,
+          "title": "Next Permutation",
+          "platform_link": "https://leetcode.com/problems/next-permutation",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 10,
+          "title": "Maximum Subarray",
+          "platform_link": "https://leetcode.com/problems/maximum-subarray",
+          "difficulty": "Medium",
+          "companies": ["Microsoft"],
+          "completed": false
+        },
+        {
+          "problem_id": 11,
+          "title": "Sort Colors",
+          "platform_link": "https://leetcode.com/problems/sort-colors",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 12,
+          "title": "Buy and Sell Stock",
+          "platform_link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 13,
+          "title": "Merge Overlapping Intervals",
+          "platform_link": "https://leetcode.com/problems/merge-intervals",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 14,
+          "title": "Merge Sorted Array",
+          "platform_link": "https://leetcode.com/problems/merge-sorted-array",
+          "difficulty": "Easy",
+          "companies": ["Microsoft"],
+          "completed": false
+        },
+        {
+          "problem_id": 15,
+          "title": "Find Duplicate Number",
+          "platform_link": "https://leetcode.com/problems/find-the-duplicate-number",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 16,
+          "title": "Repeat and Missing Number",
+          "platform_link": "https://www.geeksforgeeks.org/find-a-repeating-and-a-missing-number/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 17,
+          "title": "Inversion Count",
+          "platform_link": "https://www.geeksforgeeks.org/counting-inversions/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 18,
+          "title": "Majority Element",
+          "platform_link": "https://leetcode.com/problems/majority-element",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 19,
+          "title": "Majority Element II",
+          "platform_link": "https://leetcode.com/problems/majority-element-ii",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 20,
+          "title": "Reverse Pairs",
+          "platform_link": "https://leetcode.com/problems/reverse-pairs",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 21,
+          "title": "2 Sum",
+          "platform_link": "https://leetcode.com/problems/two-sum",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 22,
+          "title": "4 Sum",
+          "platform_link": "https://leetcode.com/problems/4sum",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 23,
+          "title": "Longest Consecutive Sequence",
+          "platform_link": "https://leetcode.com/problems/longest-consecutive-sequence",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 24,
+          "title": "3 Sum",
+          "platform_link": "https://leetcode.com/problems/3sum",
+          "difficulty": "Medium",
+          "companies": ["Meta"],
+          "completed": false
+        },
+        {
+          "problem_id": 25,
+          "title": "Trapping Rain Water",
+          "platform_link": "https://leetcode.com/problems/trapping-rain-water",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 26,
+          "title": "Remove Duplicates from Sorted Array",
+          "platform_link": "https://leetcode.com/problems/remove-duplicates-from-sorted-array",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 27,
+          "title": "Max Consecutive Ones",
+          "platform_link": "https://leetcode.com/problems/max-consecutive-ones",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 3,
+      "group_name": "Assessment",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 28,
+          "title": "Final Assessment",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 29,
+          "title": "Final Assessment",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 4,
+      "group_name": "Backtracking",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 30,
+          "title": "Sudoku Solver",
+          "platform_link": "https://leetcode.com/problems/sudoku-solver",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 31,
+          "title": "Sudoku Solver",
+          "platform_link": "https://leetcode.com/problems/sudoku-solver",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 32,
+          "title": "Word Search",
+          "platform_link": "https://leetcode.com/problems/word-search",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 33,
+          "title": "Word Search",
+          "platform_link": "https://leetcode.com/problems/word-search",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 34,
+          "title": "Palindrome Partitioning",
+          "platform_link": "https://leetcode.com/problems/palindrome-partitioning",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 35,
+          "title": "Palindrome Partitioning",
+          "platform_link": "https://leetcode.com/problems/palindrome-partitioning",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 5,
+      "group_name": "Binary Search",
+      "total_in_group": 1,
+      "problems": [
+        {
+          "problem_id": 36,
+          "title": "Search in 2D Matrix",
+          "platform_link": "https://leetcode.com/problems/search-a-2d-matrix",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 6,
+      "group_name": "Completion",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 37,
+          "title": "Final Wrap Up",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["All"],
+          "completed": false
+        },
+        {
+          "problem_id": 38,
+          "title": "Final Wrap Up",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["All"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 7,
+      "group_name": "DP",
+      "total_in_group": 21,
+      "problems": [
+        {
+          "problem_id": 39,
+          "title": "Grid Unique Paths",
+          "platform_link": "https://leetcode.com/problems/unique-paths",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 40,
+          "title": "Word Break",
+          "platform_link": "https://leetcode.com/problems/word-break",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 41,
+          "title": "Word Break",
+          "platform_link": "https://leetcode.com/problems/word-break",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 42,
+          "title": "Longest Palindromic Subsequence",
+          "platform_link": "https://leetcode.com/problems/longest-palindromic-subsequence",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 43,
+          "title": "Longest Palindromic Subsequence",
+          "platform_link": "https://leetcode.com/problems/longest-palindromic-subsequence",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 44,
+          "title": "Minimum Insertions to Make String Palindrome",
+          "platform_link": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 45,
+          "title": "Minimum Insertions to Make String Palindrome",
+          "platform_link": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 46,
+          "title": "Shortest Common Supersequence",
+          "platform_link": "https://leetcode.com/problems/shortest-common-supersequence",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 47,
+          "title": "Shortest Common Supersequence",
+          "platform_link": "https://leetcode.com/problems/shortest-common-supersequence",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 48,
+          "title": "Distinct Subsequences",
+          "platform_link": "https://leetcode.com/problems/distinct-subsequences",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 49,
+          "title": "Distinct Subsequences",
+          "platform_link": "https://leetcode.com/problems/distinct-subsequences",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 50,
+          "title": "Matrix Chain Multiplication (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 51,
+          "title": "Matrix Chain Multiplication (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 52,
+          "title": "Burst Balloons",
+          "platform_link": "https://leetcode.com/problems/burst-balloons",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 53,
+          "title": "Burst Balloons",
+          "platform_link": "https://leetcode.com/problems/burst-balloons",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 54,
+          "title": "Minimum Cost to Cut a Stick",
+          "platform_link": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 55,
+          "title": "Minimum Cost to Cut a Stick",
+          "platform_link": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 56,
+          "title": "Partition Array for Maximum Sum",
+          "platform_link": "https://leetcode.com/problems/partition-array-for-maximum-sum",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 57,
+          "title": "Partition Array for Maximum Sum",
+          "platform_link": "https://leetcode.com/problems/partition-array-for-maximum-sum",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 58,
+          "title": "Boolean Parenthesization (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/boolean-parenthesization-problem-dp-37/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 59,
+          "title": "Boolean Parenthesization (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/boolean-parenthesization-problem-dp-37/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 8,
+      "group_name": "DP/Backtracking",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 60,
+          "title": "Word Break II",
+          "platform_link": "https://leetcode.com/problems/word-break-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 61,
+          "title": "Word Break II",
+          "platform_link": "https://leetcode.com/problems/word-break-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 9,
+      "group_name": "Fenwick Tree",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 62,
+          "title": "Fenwick Tree (BIT)",
+          "platform_link": "https://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 63,
+          "title": "Fenwick Tree (BIT)",
+          "platform_link": "https://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 10,
+      "group_name": "Graph",
+      "total_in_group": 30,
+      "problems": [
+        {
+          "problem_id": 64,
+          "title": "Number of Provinces",
+          "platform_link": "https://leetcode.com/problems/number-of-provinces",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 65,
+          "title": "Number of Provinces",
+          "platform_link": "https://leetcode.com/problems/number-of-provinces",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 66,
+          "title": "Eventual Safe States",
+          "platform_link": "https://leetcode.com/problems/find-eventual-safe-states",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 67,
+          "title": "Eventual Safe States",
+          "platform_link": "https://leetcode.com/problems/find-eventual-safe-states",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 68,
+          "title": "Alien Dictionary",
+          "platform_link": "https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 69,
+          "title": "Alien Dictionary",
+          "platform_link": "https://www.geeksforgeeks.org/given-sorted-dictionary-find-precedence-characters/",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 70,
+          "title": "Strongly Connected Components",
+          "platform_link": "https://www.geeksforgeeks.org/kosarajus-algorithm-in-c/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 71,
+          "title": "Strongly Connected Components",
+          "platform_link": "https://www.geeksforgeeks.org/kosarajus-algorithm-in-c/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 72,
+          "title": "Bridges in Graph",
+          "platform_link": "https://www.geeksforgeeks.org/bridge-in-a-graph/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 73,
+          "title": "Bridges in Graph",
+          "platform_link": "https://www.geeksforgeeks.org/bridge-in-a-graph/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 74,
+          "title": "Articulation Points",
+          "platform_link": "https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 75,
+          "title": "Articulation Points",
+          "platform_link": "https://www.geeksforgeeks.org/articulation-points-or-cut-vertices-in-a-graph/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 76,
+          "title": "Shortest Path in Binary Matrix",
+          "platform_link": "https://leetcode.com/problems/shortest-path-in-binary-matrix",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 77,
+          "title": "Shortest Path in Binary Matrix",
+          "platform_link": "https://leetcode.com/problems/shortest-path-in-binary-matrix",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 78,
+          "title": "Cheapest Flights Within K Stops",
+          "platform_link": "https://leetcode.com/problems/cheapest-flights-within-k-stops",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 79,
+          "title": "Cheapest Flights Within K Stops",
+          "platform_link": "https://leetcode.com/problems/cheapest-flights-within-k-stops",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 80,
+          "title": "Path With Minimum Effort",
+          "platform_link": "https://leetcode.com/problems/path-with-minimum-effort",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 81,
+          "title": "Path With Minimum Effort",
+          "platform_link": "https://leetcode.com/problems/path-with-minimum-effort",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 82,
+          "title": "Swim in Rising Water",
+          "platform_link": "https://leetcode.com/problems/swim-in-rising-water",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 83,
+          "title": "Swim in Rising Water",
+          "platform_link": "https://leetcode.com/problems/swim-in-rising-water",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 84,
+          "title": "Word Ladder",
+          "platform_link": "https://leetcode.com/problems/word-ladder",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 85,
+          "title": "Word Ladder",
+          "platform_link": "https://leetcode.com/problems/word-ladder",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 86,
+          "title": "Word Ladder II",
+          "platform_link": "https://leetcode.com/problems/word-ladder-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 87,
+          "title": "Word Ladder II",
+          "platform_link": "https://leetcode.com/problems/word-ladder-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 88,
+          "title": "All Paths From Source to Target",
+          "platform_link": "https://leetcode.com/problems/all-paths-from-source-to-target",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 89,
+          "title": "All Paths From Source to Target",
+          "platform_link": "https://leetcode.com/problems/all-paths-from-source-to-target",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 90,
+          "title": "Minimum Height Trees",
+          "platform_link": "https://leetcode.com/problems/minimum-height-trees",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 91,
+          "title": "Minimum Height Trees",
+          "platform_link": "https://leetcode.com/problems/minimum-height-trees",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 92,
+          "title": "Reconstruct Itinerary",
+          "platform_link": "https://leetcode.com/problems/reconstruct-itinerary",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 93,
+          "title": "Reconstruct Itinerary",
+          "platform_link": "https://leetcode.com/problems/reconstruct-itinerary",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 11,
+      "group_name": "Graph/DSU",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 94,
+          "title": "Number of Islands II",
+          "platform_link": "https://leetcode.com/problems/number-of-islands-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 95,
+          "title": "Number of Islands II",
+          "platform_link": "https://leetcode.com/problems/number-of-islands-ii",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 96,
+          "title": "Accounts Merge",
+          "platform_link": "https://leetcode.com/problems/accounts-merge",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 97,
+          "title": "Accounts Merge",
+          "platform_link": "https://leetcode.com/problems/accounts-merge",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 98,
+          "title": "Redundant Connection",
+          "platform_link": "https://leetcode.com/problems/redundant-connection",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 99,
+          "title": "Redundant Connection",
+          "platform_link": "https://leetcode.com/problems/redundant-connection",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 12,
+      "group_name": "Heap",
+      "total_in_group": 14,
+      "problems": [
+        {
+          "problem_id": 100,
+          "title": "Kth Largest Element in Stream",
+          "platform_link": "https://leetcode.com/problems/kth-largest-element-in-a-stream",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 101,
+          "title": "Kth Largest Element in Stream",
+          "platform_link": "https://leetcode.com/problems/kth-largest-element-in-a-stream",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 102,
+          "title": "Merge k Sorted Lists",
+          "platform_link": "https://leetcode.com/problems/merge-k-sorted-lists",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 103,
+          "title": "Merge k Sorted Lists",
+          "platform_link": "https://leetcode.com/problems/merge-k-sorted-lists",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 104,
+          "title": "Find K Pairs with Smallest Sums",
+          "platform_link": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 105,
+          "title": "Find K Pairs with Smallest Sums",
+          "platform_link": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 106,
+          "title": "K Closest Points to Origin",
+          "platform_link": "https://leetcode.com/problems/k-closest-points-to-origin",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 107,
+          "title": "K Closest Points to Origin",
+          "platform_link": "https://leetcode.com/problems/k-closest-points-to-origin",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 108,
+          "title": "Maximum Performance of a Team",
+          "platform_link": "https://leetcode.com/problems/maximum-performance-of-a-team",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 109,
+          "title": "Maximum Performance of a Team",
+          "platform_link": "https://leetcode.com/problems/maximum-performance-of-a-team",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 110,
+          "title": "IPO",
+          "platform_link": "https://leetcode.com/problems/ipo",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 111,
+          "title": "IPO",
+          "platform_link": "https://leetcode.com/problems/ipo",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 112,
+          "title": "Skyline Problem",
+          "platform_link": "https://leetcode.com/problems/the-skyline-problem",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 113,
+          "title": "Skyline Problem",
+          "platform_link": "https://leetcode.com/problems/the-skyline-problem",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 13,
+      "group_name": "Interview",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 114,
+          "title": "Ultimate Interview Prep",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 115,
+          "title": "Ultimate Interview Prep",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 14,
+      "group_name": "Linked List",
+      "total_in_group": 13,
+      "problems": [
+        {
+          "problem_id": 116,
+          "title": "Reverse Linked List",
+          "platform_link": "https://leetcode.com/problems/reverse-linked-list",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 117,
+          "title": "Middle of Linked List",
+          "platform_link": "https://leetcode.com/problems/middle-of-the-linked-list",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 118,
+          "title": "Merge Two Sorted Lists",
+          "platform_link": "https://leetcode.com/problems/merge-two-sorted-lists",
+          "difficulty": "Easy",
+          "companies": ["Microsoft"],
+          "completed": false
+        },
+        {
+          "problem_id": 119,
+          "title": "Remove Nth Node",
+          "platform_link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 120,
+          "title": "Add Two Numbers",
+          "platform_link": "https://leetcode.com/problems/add-two-numbers",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 121,
+          "title": "Delete Node in Linked List",
+          "platform_link": "https://leetcode.com/problems/delete-node-in-a-linked-list",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 122,
+          "title": "Intersection of Two Linked Lists",
+          "platform_link": "https://leetcode.com/problems/intersection-of-two-linked-lists",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 123,
+          "title": "Linked List Cycle",
+          "platform_link": "https://leetcode.com/problems/linked-list-cycle",
+          "difficulty": "Easy",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 124,
+          "title": "Palindrome Linked List",
+          "platform_link": "https://leetcode.com/problems/palindrome-linked-list",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 125,
+          "title": "Reverse Nodes in K Group",
+          "platform_link": "https://leetcode.com/problems/reverse-nodes-in-k-group",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 126,
+          "title": "Flatten Linked List",
+          "platform_link": "https://www.geeksforgeeks.org/flattening-a-linked-list/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 127,
+          "title": "Rotate Linked List",
+          "platform_link": "https://leetcode.com/problems/rotate-list",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 128,
+          "title": "Copy List with Random Pointer",
+          "platform_link": "https://leetcode.com/problems/copy-list-with-random-pointer",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 15,
+      "group_name": "Math",
+      "total_in_group": 1,
+      "problems": [
+        {
+          "problem_id": 129,
+          "title": "Power of X^N",
+          "platform_link": "https://leetcode.com/problems/powx-n",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 16,
+      "group_name": "Matrix",
+      "total_in_group": 3,
+      "problems": [
+        {
+          "problem_id": 130,
+          "title": "Rotate Matrix",
+          "platform_link": "https://leetcode.com/problems/rotate-image",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 131,
+          "title": "Valid Sudoku",
+          "platform_link": "https://leetcode.com/problems/valid-sudoku",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 132,
+          "title": "Valid Sudoku",
+          "platform_link": "https://leetcode.com/problems/valid-sudoku",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 17,
+      "group_name": "Mock",
+      "total_in_group": 8,
+      "problems": [
+        {
+          "problem_id": 133,
+          "title": "Final Mock 1",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 134,
+          "title": "Final Mock 1",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 135,
+          "title": "Final Mock 2",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 136,
+          "title": "Final Mock 2",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 137,
+          "title": "Final Mock 3",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Microsoft"],
+          "completed": false
+        },
+        {
+          "problem_id": 138,
+          "title": "Final Mock 3",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Microsoft"],
+          "completed": false
+        },
+        {
+          "problem_id": 139,
+          "title": "Endgame Round",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 140,
+          "title": "Endgame Round",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 18,
+      "group_name": "Practice",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 141,
+          "title": "Final Practice",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 142,
+          "title": "Final Practice",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 19,
+      "group_name": "Revision",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 143,
+          "title": "Revision Round 1",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 144,
+          "title": "Revision Round 1",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 145,
+          "title": "Revision Round 2",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 146,
+          "title": "Revision Round 2",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 147,
+          "title": "Ultimate Revision",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 148,
+          "title": "Ultimate Revision",
+          "platform_link": "https://leetcode.com/problemset/",
+          "difficulty": "Mixed",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 20,
+      "group_name": "Segment Tree",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 149,
+          "title": "Segment Tree Build (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 150,
+          "title": "Segment Tree Build (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/segment-tree-set-1-sum-of-given-range/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 151,
+          "title": "Segment Tree Query",
+          "platform_link": "https://www.geeksforgeeks.org/segment-tree-set-2-range-maximum-query-node-update/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 152,
+          "title": "Segment Tree Query",
+          "platform_link": "https://www.geeksforgeeks.org/segment-tree-set-2-range-maximum-query-node-update/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 153,
+          "title": "Lazy Propagation",
+          "platform_link": "https://www.geeksforgeeks.org/lazy-propagation-in-segment-tree/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 154,
+          "title": "Lazy Propagation",
+          "platform_link": "https://www.geeksforgeeks.org/lazy-propagation-in-segment-tree/",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 21,
+      "group_name": "Sliding Window",
+      "total_in_group": 2,
+      "problems": [
+        {
+          "problem_id": 155,
+          "title": "Longest Substring Without Repeating Characters",
+          "platform_link": "https://leetcode.com/problems/longest-substring-without-repeating-characters",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 156,
+          "title": "Minimum Window Substring",
+          "platform_link": "https://leetcode.com/problems/minimum-window-substring",
+          "difficulty": "Hard",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 22,
+      "group_name": "Stack",
+      "total_in_group": 16,
+      "problems": [
+        {
+          "problem_id": 157,
+          "title": "Valid Parentheses",
+          "platform_link": "https://leetcode.com/problems/valid-parentheses",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 158,
+          "title": "Min Stack",
+          "platform_link": "https://leetcode.com/problems/min-stack",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 159,
+          "title": "Evaluate Reverse Polish Notation",
+          "platform_link": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 160,
+          "title": "Evaluate Reverse Polish Notation",
+          "platform_link": "https://leetcode.com/problems/evaluate-reverse-polish-notation",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 161,
+          "title": "Basic Calculator II",
+          "platform_link": "https://leetcode.com/problems/basic-calculator-ii",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 162,
+          "title": "Basic Calculator II",
+          "platform_link": "https://leetcode.com/problems/basic-calculator-ii",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 163,
+          "title": "Simplify Path",
+          "platform_link": "https://leetcode.com/problems/simplify-path",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 164,
+          "title": "Simplify Path",
+          "platform_link": "https://leetcode.com/problems/simplify-path",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 165,
+          "title": "Decode String",
+          "platform_link": "https://leetcode.com/problems/decode-string",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 166,
+          "title": "Decode String",
+          "platform_link": "https://leetcode.com/problems/decode-string",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 167,
+          "title": "Asteroid Collision",
+          "platform_link": "https://leetcode.com/problems/asteroid-collision",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 168,
+          "title": "Asteroid Collision",
+          "platform_link": "https://leetcode.com/problems/asteroid-collision",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 169,
+          "title": "Remove K Digits",
+          "platform_link": "https://leetcode.com/problems/remove-k-digits",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 170,
+          "title": "Remove K Digits",
+          "platform_link": "https://leetcode.com/problems/remove-k-digits",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 171,
+          "title": "Score of Parentheses",
+          "platform_link": "https://leetcode.com/problems/score-of-parentheses",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 172,
+          "title": "Score of Parentheses",
+          "platform_link": "https://leetcode.com/problems/score-of-parentheses",
+          "difficulty": "Medium",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 23,
+      "group_name": "String",
+      "total_in_group": 14,
+      "problems": [
+        {
+          "problem_id": 173,
+          "title": "Longest Palindromic Substring",
+          "platform_link": "https://leetcode.com/problems/longest-palindromic-substring",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 174,
+          "title": "Reverse Words in a String",
+          "platform_link": "https://leetcode.com/problems/reverse-words-in-a-string",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 175,
+          "title": "Roman to Integer",
+          "platform_link": "https://leetcode.com/problems/roman-to-integer",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 176,
+          "title": "Integer to Roman",
+          "platform_link": "https://leetcode.com/problems/integer-to-roman",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 177,
+          "title": "String to Integer (atoi)",
+          "platform_link": "https://leetcode.com/problems/string-to-integer-atoi",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 178,
+          "title": "Valid Anagram",
+          "platform_link": "https://leetcode.com/problems/valid-anagram",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 179,
+          "title": "Group Anagrams",
+          "platform_link": "https://leetcode.com/problems/group-anagrams",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 180,
+          "title": "Longest Common Prefix",
+          "platform_link": "https://leetcode.com/problems/longest-common-prefix",
+          "difficulty": "Easy",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 181,
+          "title": "Longest Happy Prefix",
+          "platform_link": "https://leetcode.com/problems/longest-happy-prefix",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 182,
+          "title": "Longest Happy Prefix",
+          "platform_link": "https://leetcode.com/problems/longest-happy-prefix",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 183,
+          "title": "Z Algorithm (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/z-algorithm-linear-time-pattern-searching-algorithm/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 184,
+          "title": "Z Algorithm (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/z-algorithm-linear-time-pattern-searching-algorithm/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 185,
+          "title": "KMP Algorithm (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 186,
+          "title": "KMP Algorithm (GFG)",
+          "platform_link": "https://www.geeksforgeeks.org/kmp-algorithm-for-pattern-searching/",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "group_id": 24,
+      "group_name": "Trie",
+      "total_in_group": 6,
+      "problems": [
+        {
+          "problem_id": 187,
+          "title": "Trie Implementation",
+          "platform_link": "https://leetcode.com/problems/implement-trie-prefix-tree",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 188,
+          "title": "Trie Implementation",
+          "platform_link": "https://leetcode.com/problems/implement-trie-prefix-tree",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 189,
+          "title": "Maximum XOR of Two Numbers",
+          "platform_link": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 190,
+          "title": "Maximum XOR of Two Numbers",
+          "platform_link": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array",
+          "difficulty": "Medium",
+          "companies": ["Amazon"],
+          "completed": false
+        },
+        {
+          "problem_id": 191,
+          "title": "Offline Queries XOR",
+          "platform_link": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        },
+        {
+          "problem_id": 192,
+          "title": "Offline Queries XOR",
+          "platform_link": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array",
+          "difficulty": "Hard",
+          "companies": ["Google"],
+          "completed": false
+        }
+      ]
     }
   ]
 }

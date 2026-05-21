@@ -32,9 +32,9 @@ function normalizeDifficulty(d: string): Difficulty {
   const { Problem } = await import("@/models/Problem");
 
   const files = [
-    { path: "./problems/seedProblems.json", slug: "a2z-sheet" },
-    { path: "./problems/sde.json", slug: "sde-sheet" },
-    { path: "./problems/core.json", slug: "core-sheet" },
+    { path: "./problems/A2Z.json", slug: "a2z-sheet" },
+    { path: "./problems/SDE.json", slug: "sde-sheet" },
+    { path: "./problems/Core.json", slug: "core-sheet" },
   ];
 
   const allProblems: any[] = [];
@@ -42,20 +42,22 @@ function normalizeDifficulty(d: string): Difficulty {
   for (const { path, slug } of files) {
     const raw = readFileSync(resolve(process.cwd(), path), "utf-8");
     const data = JSON.parse(raw);
-    const sheet = Array.isArray(data) ? data[0] : data;
 
-    const mapped = sheet.problems.map((p: any) => ({
-      title: p.title,
-      link: p.link,
-      difficulty: normalizeDifficulty(p.difficulty),
-      topic: p.topic,
-      companies: p.companies ?? [],
-      sheet: slug,
-      order: p.order,
-    }));
+    const problems = data.curriculum.flatMap((group: any, groupIdx: number) => {
+      return group.problems.map((p: any, probIdx: number) => ({
+        title: p.title,
+        link: p.platform_link,
+        difficulty: normalizeDifficulty(p.difficulty),
+        topic: group.group_name,
+        companies: p.companies ?? [],
+        sources: [path.split('/').pop()!],
+        sheet: slug,
+        order: groupIdx * 1000 + probIdx,
+      }));
+    });
 
-    allProblems.push(...mapped);
-    console.log(`Loaded ${mapped.length} problems from ${path}`);
+    allProblems.push(...problems);
+    console.log(`Loaded ${problems.length} problems from ${path}`);
   }
 
   try {

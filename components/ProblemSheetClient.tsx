@@ -31,14 +31,9 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
   });
 
   const progressMap = useMemo(() => {
-    const map: Record<string, { problemId: string; solved: boolean; bookmarked: boolean; notes?: string }> = {};
+    const map: Record<string, Progress> = {};
     progressData.forEach((p) => {
-      map[p.problemId] = {
-        problemId: p.problemId,
-        solved: p.solved,
-        bookmarked: p.bookmarked,
-        notes: p.notes,
-      };
+      map[p.problemId] = p;
     });
     return map;
   }, [progressData]);

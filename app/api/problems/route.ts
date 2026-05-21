@@ -13,7 +13,13 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get("search");
 
     const filter: any = {};
-    if (sheet) filter.sheet = sheet;
+    if (sheet) {
+      const sourceName = sheet.replace("-sheet", ".json");
+      filter.$or = [
+        { sheet: sheet },
+        { sources: sourceName },
+      ];
+    }
     if (difficulty) filter.difficulty = difficulty;
     if (topic) filter.topic = topic;
     // Bug 2 & 3 fix: apply text search on title

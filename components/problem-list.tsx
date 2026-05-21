@@ -2,26 +2,13 @@
 
 import { useMemo } from "react";
 import { CategorySection } from "./CategorySection";
+import { Problem, Progress } from "@/types";
 
-interface Problem {
-  _id: string;
-  title: string;
-  link: string;
-  difficulty: "Easy" | "Medium" | "Hard";
-  topic: string;
-}
 type SheetType = "a2z" | "sde" | "core";
-
-interface ProblemProgress {
-  problemId: string;
-  solved: boolean;
-  bookmarked: boolean;
-  notes?: string;
-}
 
 interface ProblemListProps {
   problems: Problem[];
-  progressMap: Record<string, ProblemProgress>;
+  progressMap: Record<string, Progress>;
   onToggleSolved: (problemId: string, current: boolean) => void;
   onToggleBookmark: (problemId: string, current: boolean) => void;
   searchQuery?: string;
@@ -63,7 +50,11 @@ export function ProblemList({
     const filtered = problems.filter((p) => {
       const matchSearch =
         !searchQuery ||
-        p.title.toLowerCase().includes(searchQuery.toLowerCase());
+        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.topic.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.companies?.some((company) =>
+          company.toLowerCase().includes(searchQuery.toLowerCase())
+        );
       const matchDifficulty =
         difficultyFilter === "All" || p.difficulty === difficultyFilter;
       return matchSearch && matchDifficulty;
@@ -73,7 +64,7 @@ export function ProblemList({
     for (const p of filtered) {
       const parts = p.topic.split('/');
       const baseTopic = parts[0].trim();
-      const subTopic = parts.length > 1 ? parts.slice(1).join('/').trim() : "General";
+      const subTopic = p.difficulty;
 
       if (!map.has(baseTopic)) map.set(baseTopic, new Map());
       const subMap = map.get(baseTopic)!;

@@ -54,7 +54,7 @@ export function Filters({ sheet }: FiltersProps) {
     if (Object.keys(nextFilters).length > 0) {
       setFilters(nextFilters);
     }
-  }, [companyOptions, filters, setFilters, topicOptions]);
+  }, [companyOptions, setFilters, topicOptions]); // Remove filters from dependencies
 
   const clearFilters = () => {
     setFilters({

@@ -9,28 +9,14 @@ import {
   Bookmark,
   ExternalLink,
 } from "lucide-react";
-
-interface Problem {
-  _id: string;
-  title: string;
-  link: string;
-  difficulty: "Easy" | "Medium" | "Hard";
-  topic: string;
-}
-
-interface ProblemProgress {
-  problemId: string;
-  solved: boolean;
-  bookmarked: boolean;
-  notes?: string;
-}
+import { Problem, Progress } from "@/types";
 
 interface CategorySectionProps {
   stepNumber: number;
   topic: string;
   problems: Problem[];
   subsections?: Map<string, Problem[]>;
-  progressMap: Record<string, ProblemProgress>;
+  progressMap: Record<string, Progress>;
   onToggleSolved: (problemId: string, current: boolean) => void;
   onToggleBookmark: (problemId: string, current: boolean) => void;
 }
