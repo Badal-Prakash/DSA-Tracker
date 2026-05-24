@@ -2,6 +2,8 @@
 
 import { useMemo } from "react";
 import { CategorySection } from "./CategorySection";
+import { deriveProgressStatus, isReviewDue } from "@/lib/progress-insights";
+import { matchesTopic } from "@/lib/problem-filters";
 import { Problem, Progress } from "@/types";
 
 type SheetType = "a2z" | "sde" | "core";
@@ -13,7 +15,11 @@ interface ProblemListProps {
   onToggleBookmark: (problemId: string, current: boolean) => void;
   searchQuery?: string;
   difficultyFilter?: string;
-  sheet?: SheetType; // ← add this line
+  statusFilter?: string;
+  topicFilter?: string;
+  companyFilter?: string;
+  sortBy?: string;
+  sheet?: SheetType;
 }
 
 // Ordered topic list matching Striver's A2Z sheet progression
@@ -38,6 +44,66 @@ const TOPIC_ORDER = [
   "Design",
 ];
 
+const DIFFICULTY_ORDER: Record<Problem["difficulty"], number> = {
+  Easy: 0,
+  Medium: 1,
+  Hard: 2,
+};
+
+function matchesCompany(problemCompanies: string[] | undefined, selectedCompany: string) {
+  if (!selectedCompany) {
+    return true;
+  }
+
+  const normalizedSelectedCompany = selectedCompany.trim().toLowerCase();
+
+  return Boolean(
+    problemCompanies?.some(
+      (company) => company.trim().toLowerCase() === normalizedSelectedCompany,
+    ),
+  );
+}
+
+function sortProblems(
+  problems: Problem[],
+  progressMap: Record<string, Progress>,
+  sortBy: string,
+) {
+  const sortedProblems = [...problems];
+
+  sortedProblems.sort((firstProblem, secondProblem) => {
+    if (sortBy === "updated_desc") {
+      const firstUpdated = progressMap[firstProblem._id]?.updatedAt
+        ? new Date(progressMap[firstProblem._id].updatedAt).getTime()
+        : 0;
+      const secondUpdated = progressMap[secondProblem._id]?.updatedAt
+        ? new Date(progressMap[secondProblem._id].updatedAt).getTime()
+        : 0;
+
+      return secondUpdated - firstUpdated || firstProblem.order - secondProblem.order;
+    }
+
+    if (sortBy === "difficulty") {
+      return (
+        DIFFICULTY_ORDER[firstProblem.difficulty] -
+          DIFFICULTY_ORDER[secondProblem.difficulty] ||
+        firstProblem.order - secondProblem.order
+      );
+    }
+
+    if (sortBy === "title") {
+      return (
+        firstProblem.title.localeCompare(secondProblem.title) ||
+        firstProblem.order - secondProblem.order
+      );
+    }
+
+    return firstProblem.order - secondProblem.order;
+  });
+
+  return sortedProblems;
+}
+
 export function ProblemList({
   problems,
   progressMap,
@@ -45,25 +111,43 @@ export function ProblemList({
   onToggleBookmark,
   searchQuery = "",
   difficultyFilter = "All",
+  statusFilter = "unsolved",
+  topicFilter = "",
+  companyFilter = "",
+  sortBy = "sheet_order",
 }: ProblemListProps) {
   const grouped = useMemo(() => {
     const filtered = problems.filter((p) => {
+      const prog = progressMap[p._id];
+      const progressStatus = deriveProgressStatus(prog);
+      const normalizedSearchQuery = searchQuery.trim().toLowerCase();
       const matchSearch =
-        !searchQuery ||
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.topic.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        !normalizedSearchQuery ||
+        p.title.toLowerCase().includes(normalizedSearchQuery) ||
+        p.topic.toLowerCase().includes(normalizedSearchQuery) ||
         p.companies?.some((company) =>
-          company.toLowerCase().includes(searchQuery.toLowerCase())
+          company.toLowerCase().includes(normalizedSearchQuery)
         );
       const matchDifficulty =
         difficultyFilter === "All" || p.difficulty === difficultyFilter;
-      return matchSearch && matchDifficulty;
+      const matchTopic = !topicFilter || matchesTopic(p.topic, topicFilter);
+      const matchCompany = matchesCompany(p.companies, companyFilter);
+
+      let matchStatus = true;
+      if (statusFilter === "solved") matchStatus = progressStatus === "solved";
+      else if (statusFilter === "not_started") matchStatus = progressStatus === "not_started";
+      else if (statusFilter === "attempted") matchStatus = progressStatus === "attempted";
+      else if (statusFilter === "bookmarked") matchStatus = Boolean(prog?.bookmarked);
+      else if (statusFilter === "noted") matchStatus = Boolean(prog?.notes.trim());
+      else if (statusFilter === "review") matchStatus = isReviewDue(prog);
+      else if (statusFilter === "unsolved") matchStatus = progressStatus !== "solved";
+
+      return matchSearch && matchDifficulty && matchTopic && matchCompany && matchStatus;
     });
 
     const map = new Map<string, Map<string, Problem[]>>();
-    for (const p of filtered) {
-      const parts = p.topic.split('/');
-      const baseTopic = parts[0].trim();
+    for (const p of sortProblems(filtered, progressMap, sortBy)) {
+      const baseTopic = p.topic.split('/')[0].trim();
       const subTopic = p.difficulty;
 
       if (!map.has(baseTopic)) map.set(baseTopic, new Map());
@@ -72,7 +156,7 @@ export function ProblemList({
       subMap.get(subTopic)!.push(p);
     }
     return map;
-  }, [problems, searchQuery, difficultyFilter]);
+  }, [problems, searchQuery, difficultyFilter, statusFilter, topicFilter, companyFilter, progressMap, sortBy]);
 
   const orderedTopics = useMemo(() => {
     const known = TOPIC_ORDER.filter((t) => grouped.has(t));

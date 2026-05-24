@@ -1,5 +1,6 @@
 import { readFileSync } from "fs";
 import { resolve } from "path";
+import type { ProblemDocument } from "@/models/Problem";
 
 // Load .env.local before anything else
 try {
@@ -21,6 +22,22 @@ try {
 
 type Difficulty = "Easy" | "Medium" | "Hard";
 
+type RawProblem = {
+  title: string;
+  platform_link: string;
+  difficulty: string;
+  companies?: string[];
+};
+
+type RawGroup = {
+  group_name: string;
+  problems: RawProblem[];
+};
+
+type RawSheet = {
+  curriculum: RawGroup[];
+};
+
 function normalizeDifficulty(d: string): Difficulty {
   if (d === "Easy" || d === "Medium" || d === "Hard") return d;
   // "Mixed" and anything else → "Medium"
@@ -37,14 +54,14 @@ function normalizeDifficulty(d: string): Difficulty {
     { path: "./problems/Core.json", slug: "core-sheet" },
   ];
 
-  const allProblems: any[] = [];
+  const allProblems: ProblemDocument[] = [];
 
   for (const { path, slug } of files) {
     const raw = readFileSync(resolve(process.cwd(), path), "utf-8");
-    const data = JSON.parse(raw);
+    const data = JSON.parse(raw) as RawSheet;
 
-    const problems = data.curriculum.flatMap((group: any, groupIdx: number) => {
-      return group.problems.map((p: any, probIdx: number) => ({
+    const problems = data.curriculum.flatMap((group, groupIdx) => {
+      return group.problems.map((p, probIdx) => ({
         title: p.title,
         link: p.platform_link,
         difficulty: normalizeDifficulty(p.difficulty),

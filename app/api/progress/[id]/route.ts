@@ -67,11 +67,12 @@ export async function PATCH(
       notes,
     });
 
-    const updateData: any = {};
-    updateData.status = nextProgressState.status;
-    updateData.solved = nextProgressState.solved;
-    updateData.bookmarked = nextProgressState.bookmarked;
-    updateData.notes = nextProgressState.notes;
+    const updateData = {
+      status: nextProgressState.status,
+      solved: nextProgressState.solved,
+      bookmarked: nextProgressState.bookmarked,
+      notes: nextProgressState.notes,
+    };
 
     const progress = await Progress.findOneAndUpdate(
       { userId: user.id, problemId: id },

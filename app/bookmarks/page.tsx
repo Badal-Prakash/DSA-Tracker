@@ -8,7 +8,9 @@ export default async function BookmarksPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Bookmarks</h1>
-        <p className="text-muted-foreground">Problems you've saved for later</p>
+        <p className="text-muted-foreground">
+          Problems you&apos;ve saved for later
+        </p>
       </div>
       <BookmarkedList />
     </div>

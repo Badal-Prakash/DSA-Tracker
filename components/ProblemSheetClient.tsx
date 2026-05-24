@@ -5,6 +5,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ProblemList } from "@/components/problem-list";
 import { useAppStore } from "@/store";
 import { fetchJson } from "@/lib/client-fetch";
+import { useAuthUser } from "@/hooks/use-auth-user";
+import { getProgressQueryKey, getStatsQueryKey } from "@/lib/query-keys";
 import { Problem, Progress } from "@/types";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
 
@@ -15,6 +17,9 @@ interface ProblemSheetClientProps {
 export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
   const queryClient = useQueryClient();
   const { filters } = useAppStore();
+  const { data: user } = useAuthUser();
+  const progressQueryKey = getProgressQueryKey(user?.id);
+  const statsQueryKey = getStatsQueryKey(user?.id);
 
   const { data: problems = [] } = useQuery<Problem[]>({
     queryKey: ["problems", sheet],
@@ -26,8 +31,9 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
   });
 
   const { data: progressData = [] } = useQuery<Progress[]>({
-    queryKey: ["progress"],
+    queryKey: progressQueryKey,
     queryFn: () => fetchJson<Progress[]>("/api/progress", "Failed to fetch progress"),
+    enabled: Boolean(user?.id),
   });
 
   const progressMap = useMemo(() => {
@@ -50,7 +56,8 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["progress"] });
+      queryClient.invalidateQueries({ queryKey: progressQueryKey });
+      queryClient.invalidateQueries({ queryKey: statsQueryKey });
     },
   });
 
@@ -70,6 +77,10 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
       onToggleBookmark={onToggleBookmark}
       searchQuery={filters.search}
       difficultyFilter={filters.difficulty || "All"}
+      statusFilter={filters.status}
+      topicFilter={filters.topic}
+      companyFilter={filters.company}
+      sortBy={filters.sortBy}
       sheet={sheet}
     />
   );

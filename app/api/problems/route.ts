@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import { FilterQuery } from "mongoose";
 import connectDatabase from "@/lib/db";
-import { Problem } from "@/models/Problem";
+import { Problem, type ProblemDocument } from "@/models/Problem";
+
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,7 +17,7 @@ export async function GET(request: NextRequest) {
     const topic = searchParams.get("topic");
     const search = searchParams.get("search");
 
-    const filter: any = {};
+    const filter: FilterQuery<ProblemDocument> = {};
     if (sheet) {
       const sourceName = sheet.replace("-sheet", ".json");
       filter.$or = [
@@ -22,8 +27,19 @@ export async function GET(request: NextRequest) {
     }
     if (difficulty) filter.difficulty = difficulty;
     if (topic) filter.topic = topic;
-    // Bug 2 & 3 fix: apply text search on title
-    if (search) filter.title = { $regex: search, $options: "i" };
+    if (search) {
+      const searchRegex = { $regex: escapeRegex(search), $options: "i" };
+      filter.$and = [
+        ...(filter.$and ?? []),
+        {
+          $or: [
+            { title: searchRegex },
+            { topic: searchRegex },
+            { companies: searchRegex },
+          ],
+        },
+      ];
+    }
 
     const problems = await Problem.find(filter).sort({ order: 1 });
 

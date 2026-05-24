@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAppStore } from "@/store";
 import { Button } from "@/components/ui/button";
@@ -27,10 +27,19 @@ export function Filters({ sheet }: FiltersProps) {
       ),
   });
 
-  const companyOptions = Array.from(
-    new Set(problems.flatMap((problem) => problem.companies).filter(Boolean)),
-  ).sort((a, b) => a.localeCompare(b));
-  const topicOptions = getTopicOptions(problems);
+  const companyOptions = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          problems
+            .flatMap((problem) => problem.companies)
+            .map((company) => company.trim())
+            .filter(Boolean),
+        ),
+      ).sort((a, b) => a.localeCompare(b)),
+    [problems],
+  );
+  const topicOptions = useMemo(() => getTopicOptions(problems), [problems]);
 
   useEffect(() => {
     const nextFilters: Partial<typeof filters> = {};
@@ -54,7 +63,7 @@ export function Filters({ sheet }: FiltersProps) {
     if (Object.keys(nextFilters).length > 0) {
       setFilters(nextFilters);
     }
-  }, [companyOptions, setFilters, topicOptions]); // Remove filters from dependencies
+  }, [companyOptions, filters.company, filters.topic, setFilters, topicOptions]);
 
   const clearFilters = () => {
     setFilters({
