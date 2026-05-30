@@ -3,6 +3,8 @@ import { ProblemSheetClient } from "@/components/ProblemSheetClient";
 import { Filters } from "@/components/filters";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
+import { SheetAnalytics } from "@/components/sheet-analytics";
+import { SheetHeader } from "@/components/sheet-header";
 
 const validSheets = Object.keys(SHEET_SLUG_MAP);
 
@@ -20,16 +22,15 @@ export default async function SheetPage({ params }: SheetPageProps) {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold capitalize">{type} Sheet</h1>
-        <p className="text-muted-foreground">
-          Practice problems from the {type} sheet
-        </p>
-      </div>
+    <div className="space-y-8">
+      <SheetHeader type={type} />
 
-      <Filters sheet={type as SheetType} />
-      <ProblemSheetClient sheet={type as SheetType} />
+      <SheetAnalytics sheet={type} />
+
+      <div className="space-y-6">
+        <Filters sheet={type as SheetType} />
+        <ProblemSheetClient sheet={type as SheetType} />
+      </div>
     </div>
   );
 }

@@ -53,6 +53,15 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        // Premium colors
+        success: "#22C55E",
+        warning: "#F59E0B",
+        danger: "#EF4444",
+        navy: {
+          900: "#020617",
+          800: "#0F172A",
+          700: "#111827",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

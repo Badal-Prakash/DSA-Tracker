@@ -1,6 +1,7 @@
 import { Schema, model, models } from "mongoose";
 
 export type ProblemDocument = {
+  _id?: any;
   title: string;
   link: string;
   difficulty: "Easy" | "Medium" | "Hard";

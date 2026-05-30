@@ -19,11 +19,7 @@ export async function GET(request: NextRequest) {
 
     const filter: FilterQuery<ProblemDocument> = {};
     if (sheet) {
-      const sourceName = sheet.replace("-sheet", ".json");
-      filter.$or = [
-        { sheet: sheet },
-        { sources: sourceName },
-      ];
+      filter.sheet = sheet;
     }
     if (difficulty) filter.difficulty = difficulty;
     if (topic) filter.topic = topic;

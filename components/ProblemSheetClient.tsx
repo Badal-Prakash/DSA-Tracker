@@ -3,12 +3,12 @@
 import { useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ProblemList } from "@/components/problem-list";
-import { useAppStore } from "@/store";
 import { fetchJson } from "@/lib/client-fetch";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { getProgressQueryKey, getStatsQueryKey } from "@/lib/query-keys";
 import { Problem, Progress } from "@/types";
 import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
+import { useUrlFilters } from "@/hooks/use-url-filters";
 
 interface ProblemSheetClientProps {
   sheet: SheetType;
@@ -16,7 +16,7 @@ interface ProblemSheetClientProps {
 
 export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
   const queryClient = useQueryClient();
-  const { filters } = useAppStore();
+  const { filters, setFilters } = useUrlFilters();
   const { data: user } = useAuthUser();
   const progressQueryKey = getProgressQueryKey(user?.id);
   const statsQueryKey = getStatsQueryKey(user?.id);
@@ -82,6 +82,14 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
       companyFilter={filters.company}
       sortBy={filters.sortBy}
       sheet={sheet}
+      clearFilters={() => setFilters({
+        status: "unsolved",
+        difficulty: "",
+        topic: "",
+        company: "",
+        search: "",
+        sortBy: "sheet_order",
+      })}
     />
   );
 }
