@@ -1,0 +1,120 @@
+{
+  "sheets": {
+    "Striver A2Z": {
+      "total": 450,
+      "solved": 1
+    },
+    "Love Babbar": {
+      "total": 0,
+      "solved": 0
+    },
+    "Striver SDE": {
+      "total": 0,
+      "solved": 0
+    }
+  },
+  "topics": [
+    {
+      "topic": "Array",
+      "total": 142,
+      "solved": 0
+    },
+    {
+      "topic": "Basics",
+      "total": 9,
+      "solved": 0
+    },
+    {
+      "topic": "Binary Search",
+      "total": 24,
+      "solved": 0
+    },
+    {
+      "topic": "Binary Search Tree",
+      "total": 14,
+      "solved": 0
+    },
+    {
+      "topic": "Binary Tree",
+      "total": 25,
+      "solved": 0
+    },
+    {
+      "topic": "Bit Manipulation",
+      "total": 6,
+      "solved": 0
+    },
+    {
+      "topic": "Dynamic Programming",
+      "total": 21,
+      "solved": 0
+    },
+    {
+      "topic": "Graph",
+      "total": 28,
+      "solved": 0
+    },
+    {
+      "topic": "Greedy Algorithm",
+      "total": 7,
+      "solved": 0
+    },
+    {
+      "topic": "Hashing",
+      "total": 1,
+      "solved": 0
+    },
+    {
+      "topic": "Heap",
+      "total": 8,
+      "solved": 0
+    },
+    {
+      "topic": "Linked List",
+      "total": 28,
+      "solved": 0
+    },
+    {
+      "topic": "Math",
+      "total": 14,
+      "solved": 0
+    },
+    {
+      "topic": "Recursion & Backtracking",
+      "total": 13,
+      "solved": 0
+    },
+    {
+      "topic": "Sliding Window & Two Pointer",
+      "total": 8,
+      "solved": 0
+    },
+    {
+      "topic": "Sorting",
+      "total": 14,
+      "solved": 1
+    },
+    {
+      "topic": "Stack & Queue",
+      "total": 22,
+      "solved": 0
+    },
+    {
+      "topic": "String",
+      "total": 28,
+      "solved": 0
+    },
+    {
+      "topic": "Trie",
+      "total": 5,
+      "solved": 0
+    }
+  ],
+  "difficulty": {
+    "Easy": 170,
+    "Medium": 877,
+    "Hard": 134
+  },
+  "totalSolved": 1,
+  "totalProblems": 450
+}
