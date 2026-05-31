@@ -15,6 +15,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { Problem, Progress } from "@/types";
+
 import { deriveProgressStatus } from "@/lib/progress-insights";
 import { cn } from "@/lib/utils";
 
@@ -27,9 +28,12 @@ interface CategorySectionProps {
   onToggleBookmark: (problemId: string, current: boolean) => void;
   defaultOpen?: boolean;
   isAdmin?: boolean;
-  onEditProblem?: (problem: Problem, updates: Partial<Problem>) => Promise<void>;
+  onEditProblem?: (
+    problem: Problem,
+    updates: Partial<Problem>,
+  ) => Promise<void>;
   onDeleteProblem?: (problemId: string) => Promise<void>;
-  sheetType?: string; // e.g. "a2z"
+  allTopics?: string[];
 }
 
 const DIFF_CONFIG = {
@@ -72,23 +76,44 @@ const STATUS_CONFIG = {
 
 interface EditProblemModalProps {
   problem: Problem;
+  topicOptions: string[];
   onClose: () => void;
   onSave: (updates: Partial<Problem>) => Promise<void>;
 }
 
-function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
+function EditProblemModal({
+  problem,
+  topicOptions,
+  onClose,
+  onSave,
+}: EditProblemModalProps) {
   const [title, setTitle] = useState(problem.title);
   const [link, setLink] = useState(problem.link);
-  const [difficulty, setDifficulty] = useState<"Easy" | "Medium" | "Hard">(problem.difficulty);
+  const [difficulty, setDifficulty] = useState<"Easy" | "Medium" | "Hard">(
+    problem.difficulty,
+  );
   const [topic, setTopic] = useState(problem.topic);
-  const [companies, setCompanies] = useState((problem.companies ?? []).join(", "));
+  const [companies, setCompanies] = useState(
+    (problem.companies ?? []).join(", "),
+  );
+  const isCustom = topic !== "" && !topicOptions.includes(topic);
+  const [useCustom, setUseCustom] = useState(isCustom);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSave() {
-    if (!title.trim()) { setError("Title is required."); return; }
-    if (!link.trim()) { setError("Link is required."); return; }
-    if (!topic.trim()) { setError("Topic is required."); return; }
+    if (!title.trim()) {
+      setError("Title is required.");
+      return;
+    }
+    if (!link.trim()) {
+      setError("Link is required.");
+      return;
+    }
+    if (!topic.trim()) {
+      setError("Topic is required.");
+      return;
+    }
 
     setError(null);
     setSubmitting(true);
@@ -98,7 +123,10 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
         link: link.trim(),
         difficulty,
         topic: topic.trim(),
-        companies: companies.split(",").map((c) => c.trim()).filter(Boolean),
+        companies: companies
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean),
       });
       onClose();
     } catch (e) {
@@ -111,14 +139,18 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      onClick={(e) => { if (e.target === e.currentTarget && !submitting) onClose(); }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !submitting) onClose();
+      }}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div className="relative w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#141923] shadow-2xl p-6">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-sm font-bold text-white">Edit Problem</h2>
-            <p className="text-[11px] text-white/35 mt-0.5 truncate max-w-xs">{problem.title}</p>
+            <p className="text-[11px] text-white/35 mt-0.5 truncate max-w-xs">
+              {problem.title}
+            </p>
           </div>
           <button
             onClick={onClose}
@@ -131,7 +163,9 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
 
         <div className="space-y-3">
           <div>
-            <label className="text-[11px] text-white/40 mb-1 block">Problem Title *</label>
+            <label className="text-[11px] text-white/40 mb-1 block">
+              Problem Title *
+            </label>
             <input
               type="text"
               value={title}
@@ -141,7 +175,9 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
           </div>
 
           <div>
-            <label className="text-[11px] text-white/40 mb-1 block">LeetCode Link *</label>
+            <label className="text-[11px] text-white/40 mb-1 block">
+              LeetCode Link *
+            </label>
             <input
               type="url"
               value={link}
@@ -151,17 +187,64 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
           </div>
 
           <div>
-            <label className="text-[11px] text-white/40 mb-1 block">Topic *</label>
-            <input
-              type="text"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-              className="w-full h-9 rounded-lg bg-[#0d1117] border border-white/[0.08] px-3 text-xs text-white placeholder:text-white/20 outline-none focus:border-blue-500/50 transition-colors"
-            />
+            <label className="text-[11px] text-white/40 mb-1 block">
+              Topic *
+            </label>
+            {!useCustom ? (
+              <div className="flex gap-2">
+                <select
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  className="flex-1 h-9 rounded-lg bg-[#0d1117] border border-white/[0.08] px-3 text-xs text-white outline-none focus:border-blue-500/50 transition-colors appearance-none cursor-pointer"
+                >
+                  <option value="" disabled>
+                    Select a topic…
+                  </option>
+                  {topicOptions.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUseCustom(true);
+                    setTopic("");
+                  }}
+                  className="h-9 px-3 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[10px] text-white/40 hover:text-white/70 hover:border-white/15 transition-colors whitespace-nowrap"
+                >
+                  + Custom
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  placeholder="Enter topic name…"
+                  autoFocus
+                  className="flex-1 h-9 rounded-lg bg-[#0d1117] border border-white/[0.08] px-3 text-xs text-white placeholder:text-white/20 outline-none focus:border-blue-500/50 transition-colors"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUseCustom(false);
+                    setTopic(problem.topic);
+                  }}
+                  className="h-9 px-3 rounded-lg border border-white/[0.08] bg-white/[0.03] text-[10px] text-white/40 hover:text-white/70 hover:border-white/15 transition-colors"
+                >
+                  ← List
+                </button>
+              </div>
+            )}
           </div>
 
           <div>
-            <label className="text-[11px] text-white/40 mb-1 block">Difficulty</label>
+            <label className="text-[11px] text-white/40 mb-1 block">
+              Difficulty
+            </label>
             <div className="flex gap-2">
               {(["Easy", "Medium", "Hard"] as const).map((d) => (
                 <button
@@ -172,8 +255,8 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
                       ? d === "Easy"
                         ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
                         : d === "Medium"
-                        ? "bg-amber-500/15 border-amber-500/40 text-amber-400"
-                        : "bg-rose-500/15 border-rose-500/40 text-rose-400"
+                          ? "bg-amber-500/15 border-amber-500/40 text-amber-400"
+                          : "bg-rose-500/15 border-rose-500/40 text-rose-400"
                       : "bg-[#0d1117] border-white/[0.06] text-white/30 hover:border-white/15"
                   }`}
                 >
@@ -215,7 +298,14 @@ function EditProblemModal({ problem, onClose, onSave }: EditProblemModalProps) {
               disabled={submitting}
               className="flex-1 h-9 rounded-lg bg-blue-500 text-xs text-white font-medium hover:bg-blue-400 transition-colors disabled:opacity-60 flex items-center justify-center gap-1.5"
             >
-              {submitting ? <><Loader2 className="h-3 w-3 animate-spin" />Saving…</> : "Save Changes"}
+              {submitting ? (
+                <>
+                  <Loader2 className="h-3 w-3 animate-spin" />
+                  Saving…
+                </>
+              ) : (
+                "Save Changes"
+              )}
             </button>
           </div>
         </div>
@@ -246,7 +336,9 @@ function ProblemRow({
   const isSolved = progress?.solved ?? false;
   const isBookmarked = progress?.bookmarked ?? false;
   const status = deriveProgressStatus(progress);
-  const diff = DIFF_CONFIG[problem.difficulty as keyof typeof DIFF_CONFIG] ?? DIFF_CONFIG.Medium;
+  const diff =
+    DIFF_CONFIG[problem.difficulty as keyof typeof DIFF_CONFIG] ??
+    DIFF_CONFIG.Medium;
   const statusCfg = STATUS_CONFIG[status];
 
   const gridCols = isAdmin
@@ -254,7 +346,9 @@ function ProblemRow({
     : "grid-cols-[40px_100px_1fr_80px_110px_32px_32px_32px]";
 
   return (
-    <div className={`group grid ${gridCols} items-center gap-2 px-4 py-2.5 border-b border-white/[0.03] last:border-0 hover:bg-white/[0.02] transition-colors`}>
+    <div
+      className={`group grid ${gridCols} items-center gap-2 px-4 py-2.5 border-b border-white/[0.03] last:border-0 hover:bg-white/[0.02] transition-colors`}
+    >
       {/* Solve toggle */}
       <button
         onClick={() => onToggleSolved(problem._id, isSolved)}
@@ -263,7 +357,7 @@ function ProblemRow({
           "h-7 w-7 rounded-lg border flex items-center justify-center transition-all duration-150",
           isSolved
             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.25)]"
-            : "border-white/10 bg-white/[0.03] text-white/30 hover:border-blue-500/40 hover:text-blue-400 hover:bg-blue-500/5"
+            : "border-white/10 bg-white/[0.03] text-white/30 hover:border-blue-500/40 hover:text-blue-400 hover:bg-blue-500/5",
         )}
       >
         {isSolved ? (
@@ -275,7 +369,12 @@ function ProblemRow({
 
       {/* Status */}
       <div className="flex items-center gap-2">
-        <div className={cn("h-1.5 w-1.5 rounded-full flex-shrink-0", statusCfg.dotClass)} />
+        <div
+          className={cn(
+            "h-1.5 w-1.5 rounded-full flex-shrink-0",
+            statusCfg.dotClass,
+          )}
+        />
         <span className={cn("text-[10px] font-medium", statusCfg.textClass)}>
           {statusCfg.label}
         </span>
@@ -303,7 +402,7 @@ function ProblemRow({
         <span
           className={cn(
             "inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border",
-            diff.badge
+            diff.badge,
           )}
         >
           {diff.label}
@@ -325,7 +424,7 @@ function ProblemRow({
           "h-7 w-7 rounded-lg border flex items-center justify-center transition-all",
           problem.link
             ? "border-blue-500/20 bg-blue-500/5 text-blue-400 hover:bg-blue-500/15 hover:border-blue-500/40"
-            : "border-white/5 bg-transparent text-white/10 cursor-not-allowed"
+            : "border-white/5 bg-transparent text-white/10 cursor-not-allowed",
         )}
         onClick={!problem.link ? (e) => e.preventDefault() : undefined}
       >
@@ -340,10 +439,12 @@ function ProblemRow({
           "h-7 w-7 rounded-lg border flex items-center justify-center transition-all",
           isBookmarked
             ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
-            : "border-white/10 bg-white/[0.03] text-white/30 hover:border-amber-500/30 hover:text-amber-400 hover:bg-amber-500/5"
+            : "border-white/10 bg-white/[0.03] text-white/30 hover:border-amber-500/30 hover:text-amber-400 hover:bg-amber-500/5",
         )}
       >
-        <Bookmark className={cn("h-3.5 w-3.5", isBookmarked && "fill-current")} />
+        <Bookmark
+          className={cn("h-3.5 w-3.5", isBookmarked && "fill-current")}
+        />
       </button>
 
       {/* Notes */}
@@ -410,15 +511,17 @@ function DiffSubsection({
         onClick={() => setIsOpen((v) => !v)}
         className="w-full flex items-center gap-2 px-4 py-1.5 bg-white/[0.015] border-b border-white/[0.04] hover:bg-white/[0.025] transition-colors group/sub"
       >
-        <div className={cn("h-1.5 w-1.5 rounded-full flex-shrink-0", cfg.dot)} />
+        <div
+          className={cn("h-1.5 w-1.5 rounded-full flex-shrink-0", cfg.dot)}
+        />
         <span
           className={cn(
             "text-[10px] font-semibold uppercase tracking-wider",
             difficulty === "Easy"
               ? "text-emerald-400/70"
               : difficulty === "Medium"
-              ? "text-amber-400/70"
-              : "text-rose-400/70"
+                ? "text-amber-400/70"
+                : "text-rose-400/70",
           )}
         >
           {difficulty}
@@ -430,7 +533,7 @@ function DiffSubsection({
         <ChevronRight
           className={cn(
             "h-3 w-3 text-white/20 transition-transform",
-            isOpen && "rotate-90"
+            isOpen && "rotate-90",
           )}
         />
       </button>
@@ -468,6 +571,7 @@ export function CategorySection({
   isAdmin,
   onEditProblem,
   onDeleteProblem,
+  allTopics = [],
 }: CategorySectionProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [editingProblem, setEditingProblem] = useState<Problem | null>(null);
@@ -490,10 +594,12 @@ export function CategorySection({
   }, [problems]);
 
   const hasMultipleDiffs =
-    [byDiff.easy, byDiff.medium, byDiff.hard].filter((arr) => arr.length > 0).length > 1;
+    [byDiff.easy, byDiff.medium, byDiff.hard].filter((arr) => arr.length > 0)
+      .length > 1;
 
   async function handleDelete(problem: Problem) {
-    if (!window.confirm(`Delete "${problem.title}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete "${problem.title}"? This cannot be undone.`))
+      return;
     setDeletingId(problem._id);
     try {
       await onDeleteProblem?.(problem._id);
@@ -503,8 +609,28 @@ export function CategorySection({
   }
 
   const colHeaders = isAdmin
-    ? ["Solve", "Status", "Problem Name", "Difficulty", "Topic", "LC", "★", "📝", "✏️", "🗑️"]
-    : ["Solve", "Status", "Problem Name", "Difficulty", "Topic", "LC", "★", "📝"];
+    ? [
+        "Solve",
+        "Status",
+        "Problem Name",
+        "Difficulty",
+        "Topic",
+        "LC",
+        "★",
+        "📝",
+        "✏️",
+        "🗑️",
+      ]
+    : [
+        "Solve",
+        "Status",
+        "Problem Name",
+        "Difficulty",
+        "Topic",
+        "LC",
+        "★",
+        "📝",
+      ];
 
   const gridCols = isAdmin
     ? "grid-cols-[40px_100px_1fr_80px_110px_32px_32px_32px_32px_32px]"
@@ -525,7 +651,9 @@ export function CategorySection({
           </div>
 
           <div className="flex-1 flex items-center gap-3 text-left min-w-0">
-            <span className="text-[13px] font-semibold text-white/90 truncate">{topic}</span>
+            <span className="text-[13px] font-semibold text-white/90 truncate">
+              {topic}
+            </span>
             <span className="text-[10px] text-white/30 font-mono flex-shrink-0">
               {solvedCount}/{total}
             </span>
@@ -561,18 +689,20 @@ export function CategorySection({
                   "h-1 rounded-full transition-all duration-500",
                   pct === 100
                     ? "bg-emerald-400"
-                    : "bg-gradient-to-r from-blue-500 to-violet-500"
+                    : "bg-gradient-to-r from-blue-500 to-violet-500",
                 )}
                 style={{ width: `${pct}%` }}
               />
             </div>
-            <span className="text-[10px] text-white/30 font-mono w-7 text-right">{pct}%</span>
+            <span className="text-[10px] text-white/30 font-mono w-7 text-right">
+              {pct}%
+            </span>
           </div>
 
           <ChevronRight
             className={cn(
               "h-3.5 w-3.5 text-white/25 flex-shrink-0 transition-transform duration-200",
-              isOpen && "rotate-90"
+              isOpen && "rotate-90",
             )}
           />
         </button>
@@ -580,9 +710,14 @@ export function CategorySection({
         {isOpen && (
           <div className="border-t border-white/[0.05]">
             {/* Column headers */}
-            <div className={`grid ${gridCols} items-center gap-2 px-4 py-2 bg-white/[0.02] border-b border-white/[0.04]`}>
+            <div
+              className={`grid ${gridCols} items-center gap-2 px-4 py-2 bg-white/[0.02] border-b border-white/[0.04]`}
+            >
               {colHeaders.map((h) => (
-                <span key={h} className="text-[9px] font-semibold text-white/20 uppercase tracking-wider text-center first:text-left [&:nth-child(3)]:text-left [&:nth-child(2)]:text-left">
+                <span
+                  key={h}
+                  className="text-[9px] font-semibold text-white/20 uppercase tracking-wider text-center first:text-left [&:nth-child(3)]:text-left [&:nth-child(2)]:text-left"
+                >
                   {h}
                 </span>
               ))}
@@ -631,7 +766,11 @@ export function CategorySection({
               problems.map((problem) => (
                 <ProblemRow
                   key={problem._id}
-                  problem={deletingId === problem._id ? { ...problem, title: "Deleting…" } : problem}
+                  problem={
+                    deletingId === problem._id
+                      ? { ...problem, title: "Deleting…" }
+                      : problem
+                  }
                   progress={progressMap[problem._id]}
                   onToggleSolved={onToggleSolved}
                   onToggleBookmark={onToggleBookmark}
@@ -649,8 +788,11 @@ export function CategorySection({
       {editingProblem && (
         <EditProblemModal
           problem={editingProblem}
+          topicOptions={allTopics}
           onClose={() => setEditingProblem(null)}
-          onSave={(updates) => onEditProblem?.(editingProblem, updates) ?? Promise.resolve()}
+          onSave={(updates) =>
+            onEditProblem?.(editingProblem, updates) ?? Promise.resolve()
+          }
         />
       )}
     </>

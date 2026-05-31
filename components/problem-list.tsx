@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { Problem, Progress } from "@/types";
 import { deriveProgressStatus, isReviewDue } from "@/lib/progress-insights";
-import { matchesTopic } from "@/lib/problem-filters";
+import { matchesTopic, getTopicOptions } from "@/lib/problem-filters";
 import { CategorySection } from "./CategorySection";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,11 +24,18 @@ interface ProblemListProps {
   sheet?: SheetType;
   clearFilters?: () => void;
   isAdmin?: boolean;
-  onEditProblem?: (problem: Problem, updates: Partial<Problem>) => Promise<void>;
+  onEditProblem?: (
+    problem: Problem,
+    updates: Partial<Problem>,
+  ) => Promise<void>;
   onDeleteProblem?: (problemId: string) => Promise<void>;
 }
 
-const DIFFICULTY_ORDER: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
+const DIFFICULTY_ORDER: Record<string, number> = {
+  Easy: 0,
+  Medium: 1,
+  Hard: 2,
+};
 
 function matchesCompany(companies: string[] | undefined, selected: string) {
   if (!selected) return true;
@@ -39,16 +46,23 @@ function matchesCompany(companies: string[] | undefined, selected: string) {
 function sortProblems(
   problems: Problem[],
   progressMap: Record<string, Progress>,
-  sortBy: string
+  sortBy: string,
 ) {
   return [...problems].sort((a, b) => {
     if (sortBy === "updated_desc") {
-      const aT = progressMap[a._id]?.updatedAt ? new Date(progressMap[a._id].updatedAt).getTime() : 0;
-      const bT = progressMap[b._id]?.updatedAt ? new Date(progressMap[b._id].updatedAt).getTime() : 0;
+      const aT = progressMap[a._id]?.updatedAt
+        ? new Date(progressMap[a._id].updatedAt).getTime()
+        : 0;
+      const bT = progressMap[b._id]?.updatedAt
+        ? new Date(progressMap[b._id].updatedAt).getTime()
+        : 0;
       return bT - aT || a.order - b.order;
     }
     if (sortBy === "difficulty") {
-      return (DIFFICULTY_ORDER[a.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.difficulty] ?? 1) || a.order - b.order;
+      return (
+        (DIFFICULTY_ORDER[a.difficulty] ?? 1) -
+          (DIFFICULTY_ORDER[b.difficulty] ?? 1) || a.order - b.order
+      );
     }
     if (sortBy === "title") return a.title.localeCompare(b.title);
     return a.order - b.order;
@@ -61,12 +75,19 @@ function filterWithoutProgress(
   searchQuery: string,
   difficultyFilter: string,
   topicFilter: string,
-  companyFilter: string
+  companyFilter: string,
 ) {
   return problems.filter((p) => {
     const q = searchQuery.trim().toLowerCase();
-    if (q && !p.title.toLowerCase().includes(q) && !p.topic.toLowerCase().includes(q) && !p.companies?.some((c) => c.toLowerCase().includes(q))) return false;
-    if (difficultyFilter !== "All" && p.difficulty !== difficultyFilter) return false;
+    if (
+      q &&
+      !p.title.toLowerCase().includes(q) &&
+      !p.topic.toLowerCase().includes(q) &&
+      !p.companies?.some((c) => c.toLowerCase().includes(q))
+    )
+      return false;
+    if (difficultyFilter !== "All" && p.difficulty !== difficultyFilter)
+      return false;
     if (topicFilter && !matchesTopic(p.topic, topicFilter)) return false;
     if (!matchesCompany(p.companies, companyFilter)) return false;
     return true;
@@ -92,13 +113,26 @@ export function ProblemList({
   // STEP 1: Compute stable sorted+filtered list WITHOUT progressMap.
   // This never reshuffles when you mark a problem solved.
   const stableFiltered = useMemo(() => {
-    const base = filterWithoutProgress(problems, searchQuery, difficultyFilter, topicFilter, companyFilter);
+    const base = filterWithoutProgress(
+      problems,
+      searchQuery,
+      difficultyFilter,
+      topicFilter,
+      companyFilter,
+    );
     // For sort modes that don't depend on progress, sort here stably
     if (sortBy !== "updated_desc") {
       return sortProblems(base, {}, sortBy);
     }
     return base;
-  }, [problems, searchQuery, difficultyFilter, topicFilter, companyFilter, sortBy]);
+  }, [
+    problems,
+    searchQuery,
+    difficultyFilter,
+    topicFilter,
+    companyFilter,
+    sortBy,
+  ]);
 
   // STEP 2: For updated_desc, we need progressMap once to seed initial order,
   // but we freeze it so it doesn't reshuffle on every optimistic update.
@@ -150,6 +184,7 @@ export function ProblemList({
   }, [filtered]);
 
   const totalSolved = problems.filter((p) => progressMap[p._id]?.solved).length;
+  const allTopics = useMemo(() => getTopicOptions(problems), [problems]);
 
   if (filtered.length === 0) {
     return (
@@ -157,7 +192,9 @@ export function ProblemList({
         <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] mb-5">
           <Search className="h-10 w-10 text-white/20" />
         </div>
-        <h3 className="text-base font-semibold text-white/70 mb-1">No problems found</h3>
+        <h3 className="text-base font-semibold text-white/70 mb-1">
+          No problems found
+        </h3>
         <p className="text-sm text-white/30 max-w-xs mb-6">
           Try adjusting your filters or search terms.
         </p>
@@ -179,7 +216,9 @@ export function ProblemList({
         <div className="flex-1 h-1 rounded-full bg-white/[0.05] overflow-hidden">
           <div
             className="h-full rounded-full bg-gradient-to-r from-blue-500 via-violet-500 to-emerald-400 transition-all duration-700"
-            style={{ width: `${problems.length > 0 ? (totalSolved / problems.length) * 100 : 0}%` }}
+            style={{
+              width: `${problems.length > 0 ? (totalSolved / problems.length) * 100 : 0}%`,
+            }}
           />
         </div>
         <span className="text-[11px] font-mono text-white/25 flex-shrink-0">
@@ -201,6 +240,7 @@ export function ProblemList({
           isAdmin={isAdmin}
           onEditProblem={onEditProblem}
           onDeleteProblem={onDeleteProblem}
+          allTopics={allTopics}
         />
       ))}
     </div>
