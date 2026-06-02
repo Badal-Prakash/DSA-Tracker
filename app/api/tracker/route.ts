@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
 
     // Difficulty stats for the user
     const solvedProblemIds = new Set(
-      progressEntries.filter(p => p.solved).map(p => p.problemId)
+      progressEntries.filter(p => p.solved).map(p => p.problemId.toString())
     );
 
     const difficultyStats = {

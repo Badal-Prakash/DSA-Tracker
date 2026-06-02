@@ -1,7 +1,7 @@
-import { Schema, model, models } from "mongoose";
+import { Schema, Types, model, models } from "mongoose";
 
 export type ProblemDocument = {
-  _id?: any;
+  _id: Types.ObjectId;
   title: string;
   link: string;
   difficulty: "Easy" | "Medium" | "Hard";

@@ -7,6 +7,7 @@ import { fetchJson } from "@/lib/client-fetch";
 import { getStatsQueryKey } from "@/lib/query-keys";
 import { Stats } from "@/types";
 import { SHEET_LABEL_MAP, SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
+import { ALL_PROBLEMS_QUERY_KEY, getProblemSheetQueryKey } from "@/lib/problem-queries";
 import { X, Plus, ExternalLink, Loader2, Upload, AlertCircle } from "lucide-react";
 
 interface SheetHeaderProps {
@@ -139,7 +140,8 @@ export function SheetHeader({ type }: SheetHeaderProps) {
         }),
       });
       setSuccessCount(1);
-      queryClient.invalidateQueries({ queryKey: ["problems", type] });
+      queryClient.invalidateQueries({ queryKey: getProblemSheetQueryKey(type as SheetType) });
+      queryClient.invalidateQueries({ queryKey: ALL_PROBLEMS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["stats"] });
       setTimeout(() => setModalOpen(false), 1400);
     } catch (e) {
@@ -204,7 +206,8 @@ export function SheetHeader({ type }: SheetHeaderProps) {
       });
 
       setSuccessCount(problems.length);
-      queryClient.invalidateQueries({ queryKey: ["problems", type] });
+      queryClient.invalidateQueries({ queryKey: getProblemSheetQueryKey(type as SheetType) });
+      queryClient.invalidateQueries({ queryKey: ALL_PROBLEMS_QUERY_KEY });
       queryClient.invalidateQueries({ queryKey: ["stats"] });
       setTimeout(() => setModalOpen(false), 1600);
     } catch (e) {

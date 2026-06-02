@@ -7,10 +7,12 @@ import { fetchJson } from "@/lib/client-fetch";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { getProgressQueryKey } from "@/lib/query-keys";
 import { Problem, Progress } from "@/types";
-import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
+import { SheetType } from "@/lib/sheets";
 import { useUrlFilters } from "@/hooks/use-url-filters";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QueryError } from "@/components/query-error";
+import { usePrefetchProblemSheets } from "@/hooks/use-prefetch-problem-sheets";
+import { getProblemSheetQueryOptions } from "@/lib/problem-queries";
 
 interface ProblemSheetClientProps {
   sheet: SheetType;
@@ -21,18 +23,14 @@ export function ProblemSheetClient({ sheet }: ProblemSheetClientProps) {
   const { filters, setFilters } = useUrlFilters();
   const { data: user } = useAuthUser();
   const progressQueryKey = getProgressQueryKey(user?.id);
+  usePrefetchProblemSheets(sheet);
 
   const {
     data: problems = [],
     isLoading: problemsLoading,
     isError: problemsError,
   } = useQuery<Problem[]>({
-    queryKey: ["problems", sheet],
-    queryFn: () =>
-      fetchJson<Problem[]>(
-        `/api/problems?${new URLSearchParams({ sheet: SHEET_SLUG_MAP[sheet] })}`,
-        "Failed to fetch problems"
-      ),
+    ...getProblemSheetQueryOptions(sheet),
   });
 
   const { data: progressData = [] } = useQuery<Progress[]>({

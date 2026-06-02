@@ -4,21 +4,21 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Target, CheckCircle, Flame, LayoutGrid } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchJson } from "@/lib/client-fetch";
 import { Problem } from "@/types";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import { SheetType } from "@/lib/sheets";
+import { getProblemSheetQueryOptions } from "@/lib/problem-queries";
 
 interface SheetAnalyticsProps {
-  sheet: string;
+  sheet: SheetType;
 }
 
 export function SheetAnalytics({ sheet }: SheetAnalyticsProps) {
   const { data: user } = useAuthUser();
 
   const { data: problems = [] } = useQuery<Problem[]>({
-    queryKey: ["problems", sheet],
-    queryFn: () => fetchJson<Problem[]>(`/api/problems?sheet=${sheet}`, "Failed to fetch problems"),
+    ...getProblemSheetQueryOptions(sheet),
     enabled: Boolean(user?.id),
   });
 

@@ -1,6 +1,5 @@
 import { readFileSync } from "fs";
 import { resolve } from "path";
-import type { ProblemDocument } from "@/models/Problem";
 
 // Load .env.local before anything else
 try {
@@ -38,6 +37,17 @@ type RawSheet = {
   curriculum: RawGroup[];
 };
 
+type SeedProblem = {
+  title: string;
+  link: string;
+  difficulty: Difficulty;
+  topic: string;
+  companies: string[];
+  sources: string[];
+  sheet: string;
+  order: number;
+};
+
 function normalizeDifficulty(d: string): Difficulty {
   if (d === "Easy" || d === "Medium" || d === "Hard") return d;
   // "Mixed" and anything else → "Medium"
@@ -54,7 +64,7 @@ function normalizeDifficulty(d: string): Difficulty {
     { path: "./problems/Core.json", slug: "core-sheet" },
   ];
 
-  const allProblems: ProblemDocument[] = [];
+  const allProblems: SeedProblem[] = [];
 
   for (const { path, slug } of files) {
     const raw = readFileSync(resolve(process.cwd(), path), "utf-8");

@@ -4,13 +4,13 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SHEET_SLUG_MAP, SheetType } from "@/lib/sheets";
-import { fetchJson } from "@/lib/client-fetch";
+import { SheetType } from "@/lib/sheets";
 import { getTopicOptions, matchesTopic } from "@/lib/problem-filters";
 import { Problem, StatusFilter, ProblemSortBy } from "@/types";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useUrlFilters } from "@/hooks/use-url-filters";
+import { getProblemSheetQueryOptions } from "@/lib/problem-queries";
 
 interface FiltersProps {
   sheet: SheetType;
@@ -19,12 +19,7 @@ interface FiltersProps {
 export function Filters({ sheet }: FiltersProps) {
   const { filters, setFilters, clearFilters } = useUrlFilters();
   const { data: problems = [] } = useQuery<Problem[]>({
-    queryKey: ["problems", sheet],
-    queryFn: () =>
-      fetchJson<Problem[]>(
-        `/api/problems?${new URLSearchParams({ sheet: SHEET_SLUG_MAP[sheet] })}`,
-        "Failed to fetch problems",
-      ),
+    ...getProblemSheetQueryOptions(sheet),
   });
 
   const companyOptions = useMemo(

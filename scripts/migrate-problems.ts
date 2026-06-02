@@ -3,6 +3,14 @@ import { Problem } from "../models/Problem";
 import fs from "fs/promises";
 import path from "path";
 
+type SourceProblem = {
+  title: string;
+  link: string;
+  difficulty?: string;
+  topic?: string;
+  sheet: string;
+};
+
 async function migrate() {
   try {
     await connectDatabase();
@@ -10,7 +18,7 @@ async function migrate() {
 
     const filePath = path.join(process.cwd(), "problems/problems.json");
     const content = await fs.readFile(filePath, "utf8");
-    const problems = JSON.parse(content);
+    const problems = JSON.parse(content) as SourceProblem[];
 
     console.log(`Found ${problems.length} problems to migrate.`);
 
@@ -18,7 +26,7 @@ async function migrate() {
     await Problem.deleteMany({});
     console.log("Cleared existing problems.");
 
-    const entries = problems.map((p: any, index: number) => ({
+    const entries = problems.map((p, index) => ({
       title: p.title,
       link: p.link,
       difficulty: p.difficulty === "Easy" || p.difficulty === "Medium" || p.difficulty === "Hard"
